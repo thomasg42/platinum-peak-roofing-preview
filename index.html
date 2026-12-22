@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'">
 <title>Platinum Peak Roofing | Preview concept by Forever Gold AI</title>
-<link rel="preload" as="image" href="img/h0-sky.webp"><link rel="preload" as="image" href="img/h1-mtn.webp"><link rel="preload" as="image" href="img/h2-cliff.webp"><link rel="preload" as="image" href="img/h3-meadow.webp"><link rel="preload" as="image" href="img/h4-house.webp">
+<link rel="preload" as="image" href="img/h0-sky.webp"><link rel="preload" as="image" href="img/h1-mtn.webp"><link rel="preload" as="image" href="img/h2-cliff.webp"><link rel="preload" as="image" href="img/h3-meadow-r4.webp"><link rel="preload" as="image" href="img/h4-house.webp"><link rel="preload" as="image" href="img/h5-near.webp">
 <style>
 :root{--maroon:#823433;--rose:#c89a9a;--blush:#fecccb;--ink:#14110f;--paper:#f7f3ef;--h:64px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,7 +14,7 @@ html{scroll-padding-top:var(--h)}
 html.motion{scroll-snap-type:y proximity}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
-.problem .wrap,.promise .wrap,.area{scroll-snap-align:start}
+.problem .wrap,.promise .wrap,.rain,.area{scroll-snap-align:start}
 body{font:18px/1.6 Lato,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3{font-family:Arsenal,Georgia,serif;line-height:1.1}
 img{display:block;max-width:100%}
@@ -31,11 +31,14 @@ header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px
 .call{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:0 18px;
   background:var(--maroon);color:#fff;text-decoration:none;font-weight:700;border-radius:4px;white-space:nowrap}
 .call svg{width:18px;height:18px}
+.nav{display:flex;gap:28px;margin-left:auto;margin-right:8px;font-size:15px;font-weight:700}
+.nav a{text-decoration:none;opacity:.82;padding:12px 2px}.nav a:hover{opacity:1}
+@media(max-width:1000px){.nav{display:none}}
 @media(max-width:560px){.call .num{display:none}}
 @media(max-width:420px){.brand{font-size:17px}.call{padding:0 14px}}
 @media(max-width:340px){.call svg{display:none}.brand small{display:none}}
 
-/* hero: five depth planes. The landscape recedes while the house comes forward. */
+/* hero: six depth planes. The camera flies toward the house: nearer planes grow faster, the house rides on its own ground. */
 .hero{position:relative}
 .hero .stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#9fb0bb,#e6c79c 52%,#8a6a3e)}
 html.motion .hero{height:250vh}
@@ -47,10 +50,11 @@ html.motion .planes img{will-change:transform}
 .hero.canvas #heroCanvas{display:block}.hero.canvas .planes{display:none}
 .hero.composing .planes,.hero.composing #heroCanvas{opacity:0}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.12) 42%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)}
-.hero .copy{position:absolute;left:0;right:0;top:calc(var(--h) + 7vh);padding:0 6vw;color:#fff;will-change:transform,opacity}
-.hero h1{font-size:clamp(38px,7vw,88px);max-width:14ch;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero p{margin-top:14px;font-size:clamp(17px,2vw,22px);max-width:34ch;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-.hero .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .copy{position:absolute;left:0;right:0;top:calc(var(--h) + 7vh);padding:0 6vw;color:#fff;text-align:center;will-change:transform,opacity}
+.hero .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blush);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero h1{font-size:clamp(38px,6.4vw,92px);max-width:15ch;margin:10px auto 0;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero p{margin:14px auto 0;font-size:clamp(17px,2vw,22px);max-width:40ch;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:700;text-decoration:none}
 .btn.p{background:var(--maroon);color:#fff}.btn.g{border:2px solid #fff;color:#fff;background:rgba(0,0,0,.18)}
 .cue{display:none;position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
@@ -123,17 +127,17 @@ html.motion .pslide img{transform:scale(1.08);transition:transform 6s linear}
 html.motion .pslide.on img{transform:scale(1)}
 html.motion .pbar{display:flex}
 
-/* the result: rain runs off the roof, then the storm stops */
+/* the result */
 .rain{color:#fff;background:#111}
-.rain .stage{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.rain .stage{position:relative;min-height:calc(100svh - var(--h));display:flex;align-items:flex-end;overflow:hidden}
 .rain .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:50% 45%}
-#rainCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-html.motion #rainCanvas{display:block}
 .rain .tint{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.04) 40%,rgba(0,0,0,.74))}
 .rain .wrap{position:relative;z-index:1;width:100%;padding-bottom:9vh}
-html.motion .rain{height:240vh}
-html.motion .rain .stage{position:sticky;top:var(--h);height:calc(100svh - var(--h));min-height:0}
-html.motion .rain .photo{will-change:transform}
+/* the result: a real 6 s clip of the rain stopping, scrubbed by scroll; it stops exactly where the scroll stops */
+html.motion .rain{height:230vh}
+html.motion .rain .stage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));min-height:0}
+.rain .film,.rain .frames{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.rain.byvideo.filmed .film,.rain.byframes.filmed .frames{opacity:1}
 
 /* promise: tinted assurance bar */
 .promise .wrap{padding-bottom:6vh}
@@ -148,27 +152,37 @@ html.motion .assurance li{opacity:.25;transform:translateY(8px)}
 html.motion .assurance li.on{opacity:1;transform:none}
 .quote{font-size:13px;opacity:.6;max-width:1180px;margin:16px auto 0;padding:0 6vw 10vh}
 
-/* area + form */
-.area{position:relative;color:#fff;overflow:hidden}
-.area .pano{position:absolute;inset:0;background:url(img/s12.webp) center/cover}
-.area::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,15,.85),rgba(20,17,15,.35));z-index:1}
-.area .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
-.towns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.towns span{border:1px solid rgba(255,255,255,.5);padding:6px 14px;border-radius:30px}
-form{background:#fff;color:var(--ink);padding:28px;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-form h3{font-size:28px;margin-bottom:4px}
-label{display:block;font-weight:700;font-size:15px;margin-top:14px}
-input,textarea{width:100%;font:inherit;padding:12px;border:1px solid #bbb;border-radius:4px;margin-top:4px;min-height:48px}
-textarea{min-height:96px}
-[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.2)}
-form button{margin-top:18px;width:100%;min-height:52px;border:0;background:var(--maroon);color:#fff;font:700 18px Lato,sans-serif;border-radius:4px;cursor:pointer}
+/* scenic request form */
+.area{position:relative;isolation:isolate;color:#fff;display:grid;grid-template-columns:1fr min(42vw,480px);gap:42px 5vw;align-items:center;min-height:100svh;
+  padding:clamp(110px,9vw,170px) max(6vw,calc((100vw - 1260px)/2)) clamp(70px,6vw,110px);background:#1d1312;overflow:hidden}
+.area .pano{position:absolute;inset:-5% 0;z-index:-1;will-change:transform;
+  background:linear-gradient(180deg,rgba(18,10,10,.88) 0%,rgba(18,10,10,.08) 26%,rgba(30,14,14,.2) 55%,rgba(22,10,10,.86) 100%),
+  linear-gradient(90deg,rgba(26,10,10,.62),rgba(26,10,10,0) 62%),url(img/s12.webp) center 42%/cover}
+.valley{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.valley h2{font-size:clamp(40px,5vw,74px);margin:12px 0 10px;max-width:13ch}
+.valley .lead{opacity:.95}
+.valley .tel{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:20px;font-weight:700;font-size:clamp(20px,2vw,24px);text-decoration:none}
+.valley .tel svg{width:22px;height:22px}
+.valley small{display:block;opacity:.8;font-size:14px}
+#lead{background:linear-gradient(145deg,#fffaf8,#f3e3e0);color:#2a1414;border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 26px 64px rgba(0,0,0,.45)}
+#lead h3{font-size:clamp(26px,2.4vw,34px)}
+#lead .note{margin:6px 0 14px;font-size:14px;color:#6b4a47;opacity:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+#lead label{display:block;margin-top:12px;font-size:14px;font-weight:700}
+#lead input{display:block;width:100%;min-height:48px;padding:11px 13px;margin-top:5px;border-radius:10px;background:#fff;color:#2a1414;border:1px solid #d2b6b2;font:400 16px/1.4 Lato,system-ui,sans-serif}
+#lead input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.2)}
+#lead input:focus-visible{outline:3px solid rgba(130,52,51,.3);outline-offset:1px;border-color:var(--maroon)}
+#lead button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:linear-gradient(100deg,#9d403e,#5c201f);color:#fff;font:700 17px Lato,sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(92,32,31,.35)}
 .note{font-size:13px;opacity:.7;margin-top:10px}
-.ok{display:none;margin-top:12px;padding:12px;background:#f1e6e6;border-radius:4px}
+.ok{display:none;margin-top:14px;padding:12px 14px;background:#fff;border-left:3px solid var(--maroon);border-radius:8px;font-size:15px}
 footer{background:#000;color:#bbb;padding:40px 6vw calc(40px + env(safe-area-inset-bottom));font-size:15px}
 footer a{color:#fff}
 
 @media(max-width:899px){
-  .duo,.area .wrap{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .area{grid-template-columns:1fr;padding:clamp(120px,30vw,220px) 5vw 60px;gap:26px}
+  .valley{text-align:center}.valley h2{margin-left:auto;margin-right:auto;font-size:clamp(34px,9vw,56px)}
+  #lead{width:min(100%,520px);margin:0 auto}
   .layers .stage{grid-template-columns:1fr;padding:9vh 6vw}
   html.motion .lhead{left:5vw;right:5vw;top:2.5vh;transform:none;width:auto}
   html.motion .lhead h2{font-size:clamp(26px,7vw,40px);margin:4px 0 6px}
@@ -182,6 +196,7 @@ footer a{color:#fff}
   .assurance li,.assurance li:first-child{padding-left:0}
   .assurance li:first-child::before{display:block}
 }
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
 @media(max-height:560px) and (max-width:899px){html.motion .lhead .lead{display:none}}
 @media(prefers-reduced-motion:reduce){.belt .track{animation:none}.pause{display:none}.belt{white-space:normal;padding:12px 16px;text-align:center}.belt span[aria-hidden]{display:none}}
 </style>
@@ -190,6 +205,7 @@ footer a{color:#fff}
 <div class="demo" role="note">Concept preview by Forever Gold AI for Platinum Peak Roofing. Not the official site. The form sends nothing.</div>
 <header>
   <div class="brand">Platinum Peak Roofing<small>Billings · Bozeman · Butte</small></div>
+  <nav class="nav" aria-label="Sections"><a href="#layers">Roof layers</a><a href="#process">Our process</a><a href="#quote">Free consultation</a></nav>
   <a class="call" href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
     <span>Call Now</span><span class="num">&nbsp;(406) 491-1406</span>
@@ -200,11 +216,12 @@ footer a{color:#fff}
 <section class="hero" id="top" aria-label="A Montana home under a new metal roof">
   <div class="stage">
     <div class="planes" id="planes" aria-hidden="true">
-      <img src="img/h0-sky.webp" alt="" fetchpriority="high"><img src="img/h1-mtn.webp" alt=""><img src="img/h2-cliff.webp" alt=""><img src="img/h3-meadow.webp" alt=""><img src="img/h4-house.webp" alt="">
+      <img src="img/h0-sky.webp" alt="" fetchpriority="high"><img src="img/h1-mtn.webp" alt=""><img src="img/h2-cliff.webp" alt=""><img src="img/h3-meadow-r4.webp" alt=""><img src="img/h4-house.webp" alt=""><img src="img/h5-near.webp" alt="">
     </div>
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="shade"></div>
     <div class="copy" id="heroCopy">
+      <div class="kicker">Billings · Bozeman · Butte</div>
       <h1>A Montana roof, done right the first time.</h1>
       <p>Repairs, replacements, new construction and metal roofing from Billings to Butte.</p>
       <div class="cta"><a class="btn p" href="#quote">Get a free consultation</a><a class="btn g" href="#layers">See how it's built</a></div>
@@ -263,7 +280,7 @@ footer a{color:#fff}
     <div class="pslide"><img src="img/s06.webp" alt="Crew in harnesses tearing off old shingles into a trailer" loading="lazy"><div class="cap"><div class="n">STEP 02</div><h3>Old roof off, down to the deck.</h3><p>Debris goes straight into the trailer, not your flower beds.</p></div></div>
     <div class="pslide"><img src="img/s07.webp" alt="Roofer rolling underlayment over new plywood deck" loading="lazy"><div class="cap"><div class="n">STEP 03</div><h3>Deck and barriers go down.</h3><p>Ice and water shield at the eaves, underlayment across the field.</p></div></div>
     <div class="pslide"><img src="img/s08.webp" alt="Two roofers setting standing-seam metal panels" loading="lazy"><div class="cap"><div class="n">STEP 04</div><h3>The new roof goes on.</h3><p>Shingle or standing-seam metal, installed by trained, qualified crews.</p></div></div>
-    <div class="pslide"><img src="img/s09.webp" alt="Gloved hands fitting metal flashing around a brick chimney" loading="lazy"><div class="cap"><div class="n">STEP 05</div><h3>Details sealed tight.</h3><p>Flashing around chimneys and walls, where most leaks start.</p></div></div>
+    <div class="pslide"><img src="img/s09-r4.webp" alt="Gloved hands fitting metal flashing around a brick chimney" loading="lazy"><div class="cap"><div class="n">STEP 05</div><h3>Details sealed tight.</h3><p>Flashing around chimneys and walls, where most leaks start.</p></div></div>
     <div class="pslide"><img src="img/s10.webp" alt="Roofer clearing autumn leaves from a gutter" loading="lazy"><div class="cap"><div class="n">STEP 06</div><h3>We keep it that way.</h3><p>Preventative maintenance catches small problems before winter does.</p></div></div>
   </div>
 </section>
@@ -271,12 +288,13 @@ footer a{color:#fff}
 <section class="rain" id="rain" aria-label="The result">
   <div class="stage">
     <img class="photo" src="img/s11.webp" alt="New metal roof shedding heavy rain while the home stays warm and dry" loading="lazy">
-    <canvas id="rainCanvas" aria-hidden="true"></canvas>
+    <video class="film" data-src="img/rain.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <canvas class="frames" aria-hidden="true"></canvas>
     <div class="tint"></div>
     <div class="wrap">
       <div class="eyebrow">The result</div>
       <h2>Rain on the roof. Not in the house.</h2>
-      <p class="lead after" style="opacity:.92">A roof you stop thinking about.</p>
+      <p class="lead" style="opacity:.92">A roof you stop thinking about.</p>
     </div>
   </div>
 </section>
@@ -296,26 +314,27 @@ footer a{color:#fff}
   <p class="quote">Promises as stated on platinumpeakroofing.com.</p>
 </section>
 
-<section class="area" id="quote">
+<section class="area" id="quote" aria-labelledby="formtitle">
   <div class="pano" id="pano"></div>
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Where we work</div>
-      <h2>From the Rims to the Rockies.</h2>
-      <p class="lead">Serving homeowners and builders across Montana.</p>
-      <div class="towns"><span>Billings</span><span>Bozeman</span><span>Butte</span></div>
-      <p style="margin-top:22px">Prefer to talk? <a href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406"><b>(406) 491-1406</b></a><br><small style="opacity:.75">Mon–Fri, 9–5</small></p>
-    </div>
-    <form id="lead" action="javascript:void(0)" novalidate>
-      <h3>Free consultation</h3>
-      <p class="note" style="margin:0">Preview only. Nothing is sent.</p>
-      <label for="fn">Name</label><input id="fn" name="name" autocomplete="name" required>
-      <label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-      <label for="ds">What's going on with your roof? <span style="font-weight:400">(optional)</span></label><textarea id="ds" name="issue"></textarea>
-      <button type="submit">Request my consultation</button>
-      <div class="ok" id="ok" role="status">Demo only. In the live site this goes straight to Platinum Peak Roofing.</div>
-    </form>
+  <div class="valley">
+    <div class="eyebrow">From the Rims to the Rockies</div>
+    <h2>Let's take a look at your roof.</h2>
+    <p class="lead">A free, no-obligation consultation for homeowners and builders in Billings, Bozeman and Butte.</p>
+    <a class="tel" href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>(406) 491-1406</a>
+    <small>Mon–Fri, 9–5</small>
   </div>
+  <form id="lead" action="javascript:void(0)" novalidate aria-labelledby="formtitle">
+    <h3 id="formtitle">Free consultation</h3>
+    <p class="note">Demo only. Use sample details. Nothing is sent.</p>
+    <div class="grid2">
+      <label for="fn">First name<input id="fn" name="first_name" autocomplete="given-name" required></label>
+      <label for="ln">Last name<input id="ln" name="last_name" autocomplete="family-name" required></label>
+      <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
+      <label for="ph">Phone<input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    </div>
+    <button type="submit">Request my consultation</button>
+    <div class="ok" id="ok" role="status">Demo only. On the live site this goes straight to Platinum Peak Roofing.</div>
+  </form>
 </section>
 </main>
 
@@ -324,6 +343,7 @@ footer a{color:#fff}
   <p style="margin-top:8px">Concept preview by Forever Gold AI.</p>
 </footer>
 
+<script src="film.js" defer></script>
 <script>
 (function(){
   'use strict';
@@ -338,7 +358,7 @@ footer a{color:#fff}
   var form=$('#lead'),ok=$('#ok');
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var req=$$('[required]',form),bad=req.filter(function(i){return !i.value.trim()});
+    var req=$$('[required]',form),bad=req.filter(function(i){var v=i.value.trim();return !v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))});
     req.forEach(function(i){i.removeAttribute('aria-invalid')});
     if(bad.length){bad.forEach(function(i){i.setAttribute('aria-invalid','true')});bad[0].focus();ok.style.display='none';return}
     ok.style.display='block';
@@ -356,9 +376,11 @@ footer a{color:#fff}
   /* ---------- hero depth planes ---------- */
   var hero=$('#top'),hStage=$('.stage',hero),canvas=$('#heroCanvas'),planes=$('#planes'),pImgs=$$('img',planes);
   var copy=$('#heroCopy'),cue=$('.cue',hero),shade=$('.shade',hero);
-  // [origin x, origin y, end scale] per plane, back to front: sky, mountains, rimrock, meadow, house.
-  // Shrinking planes are pinned to their outer edge so no cut edge ever shows.
-  var HERO=[[.5,.5,1],[1,.52,.7],[0,.57,.78],[.5,1,1.16],[.44,.86,1.6]],IW=2560,IH=1440;
+  // [origin x, origin y, end scale] per plane, back to front: sky, mountains, rimrock, meadow, house, near pines and brush.
+  // One camera move: every plane scales about the same vanishing point, nearer planes faster.
+  // The house and the meadow it stands on share one transform, so the house never slides on its ground.
+  // The near pines and brush fly past the camera fastest.
+  var HERO=[[.44,.66,1],[.44,.66,1.04],[.44,.66,1.12],[.44,.66,1.5],[.44,.66,1.5],[.44,.66,2.4]],IW=2560,IH=1440;
   var geo=null,ctx=null,useCanvas=false,heroP=-1,decoded=false;
   pImgs.forEach(function(img,i){img.style.transformOrigin=(HERO[i][0]*100)+'% '+(HERO[i][1]*100)+'%'});
   function decodeOne(img){
@@ -374,7 +396,7 @@ footer a{color:#fff}
     var cw=hStage.clientWidth,ch=hStage.clientHeight,phone=cw<900;
     var fx=phone?.44:.5,fy=phone?.62:.6,s=Math.max(cw/IW,ch/IH);
     var ox=Math.min(0,Math.max(cw-IW*s,cw/2-fx*IW*s)),oy=Math.min(0,Math.max(ch-IH*s,ch/2-fy*IH*s));
-    geo={s:s,ox:ox,oy:oy,fw:phone?.55:1}; // phones: planes that come forward move less, so the house stays in frame
+    geo={s:s,ox:ox,oy:oy,fw:phone?.7:1}; // phones: a slightly shorter flight keeps the whole house in frame
     useCanvas=!still&&!phone&&!!canvas.getContext;
     hero.classList.toggle('canvas',useCanvas);
     if(useCanvas){
@@ -448,67 +470,36 @@ footer a{color:#fff}
   /* ---------- process ---------- */
   var P=$('#process'),pStage=$('.stage',P),slides=$$('.pslide',P),bars=$$('.pbar i',P),lastSlide=-1;
 
-  /* ---------- rain that runs off the roof, then stops ---------- */
-  var R=$('#rain'),rStage=$('.stage',R),rc=$('#rainCanvas'),rImg=$('.photo',R),after=$('.after',R);
-  // eave lines in the photo (fractions of width/height): main roof, porch roof, right wing
-  var EAVES=[[.33,.503,.66,.532,34],[.11,.556,.22,.548,10],[.84,.545,.95,.588,10]];
-  var rctx=null,rg=null,drops=[],drips=[],acc=[0,0,0],rainI=1,rainOn=false,rLast=0,rVisible=false,photoK=1.08;
-  function newDrop(d,anywhere){
-    d=d||{};d.x=Math.random()*(rg.cw+rg.ch*.2)-rg.ch*.2;d.y=anywhere?Math.random()*rg.ch:-30-Math.random()*rg.ch*.25;
-    d.l=16+Math.random()*22;d.v=rg.ch*(1.2+Math.random()*.8);d.a=.16+Math.random()*.26;d.dead=false;return d;
+  /* ---------- the result ---------- */
+  var R=$('#rain'),rStage=$('.stage',R),rImg=$('.photo',R),rVid=$('.film',R),rCan=$('.frames',R);
+  // Desktop seeks the <video>; phones decode the clip's frames ahead (film.js), because seeking a video stutters there.
+  var RD=4.5,rFP=null,rCur=0,rGoal=0,rLast=0,rRaf=0,rStarted=false,rReady=false;
+  function rainVideo(url){
+    R.classList.add('byvideo');rVid.preload='auto';
+    rVid.addEventListener('loadeddata',function(){rReady=true;R.classList.add('filmed');rainKick()},{once:true});
+    rVid.addEventListener('seeked',rainKick);
+    // A blob is always seekable; some hosts serve the file without byte ranges and scrubbing then stalls on frame one.
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()})
+      .then(function(b){rVid.src=URL.createObjectURL(b)},function(){rVid.src=url})
+      .then(function(){rVid.load()});
   }
-  function rainLayout(){
-    rainOn=false;
-    if(still||!rc.getContext){rg=null;return}
-    var cw=rStage.clientWidth,ch=rStage.clientHeight,dpr=Math.min(window.devicePixelRatio||1,1.5);
-    rc.width=Math.round(cw*dpr);rc.height=Math.round(ch*dpr);
-    rctx=rc.getContext('2d');if(!rctx){rg=null;return}
-    rctx.setTransform(dpr,0,0,dpr,0,0);
-    var s=Math.max(cw/IW,ch/IH);
-    rg={cw:cw,ch:ch,s:s,ox:(cw-IW*s)*.5,oy:(ch-IH*s)*.45};
-    rg.ground=rg.oy+IH*s*.94;
-    var n=Math.round(Math.min(420,cw*ch/4200));drops=[];drips=[];
-    for(var i=0;i<n;i++)drops.push(newDrop(null,true));
-    startRain();
+  function rainStart(){
+    if(rStarted||still)return;rStarted=true;
+    var url=rVid.getAttribute('data-src');
+    var phone=window.matchMedia('(pointer:coarse)').matches||Math.min(window.innerWidth,window.innerHeight)<700;
+    if(phone&&('VideoDecoder' in window)&&window.PPFilm){
+      R.classList.add('byframes');
+      rFP=window.PPFilm.frames(url,rCan,rainKick,function(){rFP=null;R.classList.remove('byframes','filmed');rainVideo(url)});
+    }else rainVideo(url);
   }
-  function startRain(){if(!rainOn&&rg&&rVisible&&!still){rainOn=true;rLast=0;requestAnimationFrame(rainTick)}}
-  function rainTick(t){
-    if(!rainOn)return;
-    if(!rVisible||still||!rg){rainOn=false;return}
-    var dt=rLast?Math.min(.05,(t-rLast)/1000):.016;rLast=t;
-    var c=rctx,i,d,alive=0,sc=rg.s*IW/2560;
-    c.clearRect(0,0,rg.cw,rg.ch);
-    c.lineCap='round';c.strokeStyle='#dfe8f0';c.lineWidth=1.2;
-    for(i=0;i<drops.length;i++){
-      d=drops[i];
-      if(d.dead){if(Math.random()<rainI*dt*1.5)newDrop(d,false);else continue}
-      d.y+=d.v*dt;d.x+=d.v*dt*.14;
-      if(d.y-d.l>rg.ch){if(Math.random()<rainI)newDrop(d,false);else{d.dead=true;continue}}
-      alive++;c.globalAlpha=d.a;c.beginPath();c.moveTo(d.x-d.l*.14,d.y-d.l);c.lineTo(d.x,d.y);c.stroke();
-    }
-    // runoff dripping off the eaves
-    for(var e=0;e<EAVES.length;e++){
-      var E=EAVES[e];acc[e]+=rainI*E[4]*dt*(rg.cw/900);
-      while(acc[e]>=1){
-        acc[e]-=1;var u=Math.random();
-        // follow the photo's slow zoom (transform-origin 50% 45%)
-        var ex=rg.ox+(E[0]+(E[2]-E[0])*u)*IW*rg.s,ey=rg.oy+(E[1]+(E[3]-E[1])*u)*IH*rg.s;
-        drips.push({x:rg.cw*.5+(ex-rg.cw*.5)*photoK,y:rg.ch*.45+(ey-rg.ch*.45)*photoK,vy:20+Math.random()*50,a:.5+Math.random()*.35});
-      }
-    }
-    var g=rg.ch*2.4;c.strokeStyle='#eef4fa';c.lineWidth=Math.max(1.2,1.8*sc*2.2);
-    for(i=drips.length-1;i>=0;i--){
-      d=drips[i];d.vy+=g*dt;d.y+=d.vy*dt;
-      if(d.y>rg.ground){drips.splice(i,1);continue}
-      alive++;c.globalAlpha=d.a;c.beginPath();c.moveTo(d.x,d.y-Math.min(30,4+d.vy*.03));c.lineTo(d.x,d.y);c.stroke();
-    }
-    c.globalAlpha=1;
-    if(rainI<=0&&alive===0){c.clearRect(0,0,rg.cw,rg.ch);rainOn=false;return}
-    requestAnimationFrame(rainTick);
+  function rainKick(){if(!rRaf)rRaf=requestAnimationFrame(rainFrame)}
+  function rainFrame(now){
+    rRaf=0;if(still)return;var dt=clamp(now-rLast||16,1,60),more=false;rLast=now;
+    rCur+=(rGoal-rCur)*(1-Math.pow(.0009,dt/1000));if(Math.abs(rGoal-rCur)<.01)rCur=rGoal;else more=true;
+    if(rFP){if(!rFP.want(rCur,dt))more=true;if(rFP.on>=0&&!rReady){rReady=true;R.classList.add('filmed')}}
+    else if(rReady){var to=Math.min(rCur,RD-.04);if(!rVid.seeking&&Math.abs(to-rVid.currentTime)>.02)rVid.currentTime=to;if(rVid.seeking||Math.abs(to-rVid.currentTime)>.02)more=true}
+    if(more)rainKick();
   }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){rVisible=es[0].isIntersecting;if(rVisible)startRain()},{rootMargin:'100px 0px'}).observe(R);
-  }else rVisible=true;
 
   /* ---------- assurance bar, figures, pano ---------- */
   var bar=$('#assurance'),items=$$('li',bar),pano=$('#pano'),area=$('#quote');
@@ -527,7 +518,7 @@ footer a{color:#fff}
     add(hero,span(hero,hStage)+hh);
     var ls=span(L,lStage);add(L,0);add(L,ls*.56);
     var ps=span(P,pStage);slides.forEach(function(_,j){add(P,ps*(j+.5)/slides.length)});
-    var rs=span(R,rStage);add(R,0);add(R,rs*.92);
+    add(R,span(R,rStage));
   }
 
   var lastY=-1,dirty=true,ticking=false;
@@ -540,7 +531,7 @@ footer a{color:#fff}
     var y=window.scrollY;if(y===lastY&&!dirty)return;lastY=y;dirty=false;
     var vh=window.innerHeight;
     // read
-    var hq=pin(hero,hStage,0),lq=pin(L,lStage,hh),pq=pin(P,pStage,hh),rq=pin(R,rStage,hh);
+    var hq=pin(hero,hStage,0),lq=pin(L,lStage,hh),pq=pin(P,pStage,hh),rr=R.getBoundingClientRect();
     var br=bar.getBoundingClientRect(),ar=area.getBoundingClientRect();
     // write
     var hp=ease(hq);paintHero(hp);
@@ -549,10 +540,8 @@ footer a{color:#fff}
     layersFrame(lq);
     var j=Math.min(slides.length-1,Math.floor(pq*slides.length));
     if(j!==lastSlide){lastSlide=j;slides.forEach(function(s,i){s.classList.toggle('on',i===j)});bars.forEach(function(b,i){b.classList.toggle('on',i<=j)})}
-    rainI=1-ease(band(rq,.36,.76));
-    photoK=1.08-.08*rq;rImg.style.transform='scale('+photoK.toFixed(4)+')';
-    after.style.opacity=String(band(rq,.6,.84)*.92);
-    if(rainI>0)startRain();
+    if(!rStarted&&rr.top<vh*2.5)rainStart();
+    rGoal=pin(R,rStage,hh)*(RD-.04);if(rStarted)rainKick();
     var lit=Math.round(clamp((vh*.95-br.top)/(vh*.45),0,1)*items.length);
     items.forEach(function(li,i){li.classList.toggle('on',i<lit)});
     pano.style.transform='translateX('+(((ar.top/vh)-.5)*-4).toFixed(2)+'%) scale(1.12)';
@@ -560,7 +549,7 @@ footer a{color:#fff}
 
   function layout(){
     hh=header.offsetHeight;html.style.setProperty('--h',hh+'px');
-    heroLayout();layersLayout();rainLayout();snaps();
+    heroLayout();layersLayout();snaps();
     lastSlide=-1;dirty=true;req();
   }
   function apply(){
@@ -568,12 +557,11 @@ footer a{color:#fff}
     html.classList.toggle('motion',!still);
     if(still){
       hero.classList.remove('composing','canvas');
-      [copy,cue,shade,rImg,after,pano].forEach(function(el){el.style.transform='';el.style.opacity=''});
+      [copy,cue,shade,rImg].forEach(function(el){el.style.transform='';el.style.opacity=''});
       pImgs.forEach(function(img){img.style.transform=''});
       slides.forEach(function(s){s.classList.remove('on')});
       items.forEach(function(li){li.classList.add('on')});
       rv.forEach(function(f){f.classList.add('in')});
-      after.style.opacity='.92';
     }else if(!decoded)hero.classList.add('composing');
     layout();
   }
