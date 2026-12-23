@@ -5,41 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#130e0d">
 <title>Platinum Peak Roofing | Preview concept by Forever Gold AI</title>
 <link rel="preload" as="image" href="img/h0-sky.webp"><link rel="preload" as="image" href="img/h1-mtn.webp"><link rel="preload" as="image" href="img/h2-cliff.webp"><link rel="preload" as="image" href="img/h3-meadow-r4.webp"><link rel="preload" as="image" href="img/h4-house.webp"><link rel="preload" as="image" href="img/h5-near.webp">
 <style>
-:root{--maroon:#823433;--rose:#c89a9a;--blush:#fecccb;--ink:#14110f;--paper:#f7f3ef;--h:64px}
+:root{--maroon:#823433;--rose:#c89a9a;--blush:#fecccb;--bg:#120e0d;--bg2:#1a1412;--text:#efe7e1;--mute:#c2b5ad;--line:rgba(254,204,203,.16);--h:64px;--ch:130vh}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:var(--h)}
-html.motion{scroll-snap-type:y proximity}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
-.promise .wrap,.rain,.quotewrap{scroll-snap-align:start}
-body{font:18px/1.6 Lato,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:Arsenal,Georgia,serif;line-height:1.1}
+html{scroll-padding-top:var(--h);background:var(--bg)}
+body{font:18px/1.6 Lato,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-family:Arsenal,Georgia,serif;line-height:1.1;color:#fff}
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font:inherit}
 :focus-visible{outline:3px solid var(--blush);outline-offset:3px}
 
-/* demo notice + header */
-.demo{background:#000;color:#fff;font-size:13px;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;justify-content:space-between;
-  min-height:64px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));
-  background:rgba(20,17,15,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
-.brand{font-family:Arsenal,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.02em;min-width:0}
-.brand small{display:block;font:12px Lato,sans-serif;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
-.call{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:0 18px;
-  background:var(--maroon);color:#fff;text-decoration:none;font-weight:700;border-radius:4px;white-space:nowrap}
-.call svg{width:18px;height:18px}
-.nav{display:flex;gap:28px;margin-left:auto;margin-right:8px;font-size:15px;font-weight:700}
-.nav a{text-decoration:none;opacity:.82;padding:12px 2px}.nav a:hover{opacity:1}
-@media(max-width:1000px){.nav{display:none}}
+/* demo notice + header: clear over the hero, solid charcoal with a maroon line after it. No blur (it repaints over moving pictures). */
+.demo{background:#000;color:#ddd;font-size:13px;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
+header{position:sticky;top:0;z-index:50;isolation:isolate;display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:64px;
+  padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));color:#fff}
+header::before,header::after{content:"";position:absolute;inset:0;z-index:-1;transition:opacity .35s ease}
+header::before{background:linear-gradient(180deg,rgba(10,6,6,.74),rgba(10,6,6,0))}
+header::after{background:#130e0d;border-bottom:1px solid var(--maroon);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0}
+header.solid::after{opacity:1}header.solid::before{opacity:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;text-decoration:none}
+.brand svg{flex:none;width:38px;height:30px}
+.brand b{display:block;font:700 19px/1.05 Arsenal,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;margin-top:4px;font:700 10.5px/1 Lato,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--blush);white-space:nowrap}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:700}
+.nav a{text-decoration:none;opacity:.86;padding:12px 2px}.nav a:hover{opacity:1}
+.call{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:0 20px;border-radius:999px;font-size:16px;
+  background:linear-gradient(100deg,#9d403e,#6e2624);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;box-shadow:0 6px 20px rgba(130,52,51,.5)}
+.call:hover{background:linear-gradient(100deg,#ab4a47,#7a2c2a)}
+.call svg{width:18px;height:18px;flex:none}
+@media(max-width:1100px){.nav{display:none}}
+@media(max-width:620px){.brand .bc{display:none}}
 @media(max-width:560px){.call .num{display:none}}
-@media(max-width:420px){.brand{font-size:17px}.call{padding:0 14px}}
+@media(max-width:420px){header{gap:10px}.brand{gap:8px}.brand b{font-size:15px;letter-spacing:.04em}.brand svg{width:30px;height:24px}.call{padding:0 15px}}
+@media(max-width:360px){.brand b{font-size:14px}.call{padding:0 13px}}
 @media(max-width:340px){.call svg{display:none}.brand small{display:none}}
 
 /* hero: six depth planes. The camera flies toward the house: nearer planes grow faster, the house rides on its own ground. */
-.hero{position:relative}
+.hero{position:relative;margin-top:calc(-1 * var(--h))}
 .hero .stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#9fb0bb,#e6c79c 52%,#8a6a3e)}
 html.motion .hero{height:250vh}
 html.motion .hero .stage{position:sticky;top:0}
@@ -53,10 +59,10 @@ html.motion .planes img{will-change:transform}
 .hero .copy{position:absolute;left:0;right:0;top:calc(var(--h) + 7vh);padding:0 6vw;color:#fff;text-align:center;will-change:transform,opacity}
 .hero .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blush);text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .hero h1{font-size:clamp(38px,6.4vw,92px);max-width:15ch;margin:10px auto 0;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero p{margin:14px auto 0;font-size:clamp(17px,2vw,22px);max-width:40ch;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero p{margin:14px auto 0;font-size:clamp(17px,2vw,22px);max-width:42ch;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:700;text-decoration:none}
-.btn.p{background:var(--maroon);color:#fff}.btn.g{border:2px solid #fff;color:#fff;background:rgba(0,0,0,.18)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.p{background:linear-gradient(100deg,#9d403e,#6e2624);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}.btn.g{border:2px solid #fff;color:#fff;background:rgba(0,0,0,.2)}
 .cue{display:none;position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .cue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(#fff,transparent)}
 html.motion .cue{display:block}
@@ -64,19 +70,21 @@ html.motion .cue{display:block}
 /* highlights belt */
 .strip{position:relative;display:flex;align-items:center;background:var(--maroon);color:#fff;font-weight:700;letter-spacing:.04em}
 .belt{flex:1;overflow:hidden;white-space:nowrap;padding:14px 0}
-.belt .track{display:inline-block;animation:run 32s linear infinite}
+.belt .track{display:inline-block;animation:run 36s linear infinite}
 .strip.paused .track{animation-play-state:paused}
 .belt span{margin:0 28px}.belt span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--blush);transform:rotate(45deg);margin-right:28px;vertical-align:middle}
 @keyframes run{to{transform:translateX(-50%)}}
-.pause{flex:none;min-width:72px;min-height:48px;margin:0 8px;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(0,0,0,.2);color:#fff;font:700 14px Lato,sans-serif;cursor:pointer}
+.pause{flex:none;min-width:72px;min-height:48px;margin:0 8px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(0,0,0,.2);color:#fff;font:700 14px Lato,sans-serif;cursor:pointer}
 
-/* scenes */
+/* shared */
 section{position:relative}
 .wrap{max-width:1180px;margin:0 auto;padding:12vh 6vw}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon)}
-.scene3d .eyebrow,.area .eyebrow,.rain .eyebrow{color:var(--blush)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blush)}
 h2{font-size:clamp(32px,5vw,58px);margin:10px 0 16px;max-width:18ch}
-.lead{font-size:clamp(18px,2vw,21px);max-width:46ch;opacity:.85}
+.lead{font-size:clamp(17px,1.9vw,21px);max-width:46ch;color:var(--mute)}
+html.motion .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+html.motion .rv.in{opacity:1;transform:none}
+
 /* depth scenes: the weather and the request form fly like the hero (same planes, one camera move) */
 .dstage{position:absolute;inset:0;overflow:hidden;background:#1b1714}
 .dstage .flat,.dplanes img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--fp,50% 55%)}
@@ -92,19 +100,82 @@ html.motion .scene3d{height:200vh}
 html.motion .scene3d .stage{position:sticky;top:var(--h)}
 .scene3d .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.06) 52%,rgba(0,0,0,.8) 100%)}
 .scene3d .cap{position:absolute;left:0;right:0;bottom:0;padding:0 6vw 9vh;text-shadow:0 2px 18px rgba(0,0,0,.55);will-change:transform}
-.scene3d .cap .lead{opacity:.95}
+.scene3d .lead{color:#f3ebe6}
+
+/* stacks (services, roof types, process): one sticky stage; every picture and caption fades with the scroll position, never on a timer */
+.stackx{background:var(--bg2)}
+.shead{max-width:1180px;margin:0 auto;padding:12vh 6vw 4vh}
+.shead h2{margin-bottom:8px}
+.fr{margin:0}
+.fr .ph{position:relative;overflow:hidden}
+.fr img{width:100%;height:auto}
+.fc{max-width:1180px;margin:0 auto;padding:18px 6vw 9vh}
+.fc .n{font:700 13px Lato,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--blush)}
+.fc h3{font-size:clamp(26px,3.4vw,46px);margin:6px 0 8px}
+.fc p{max-width:44ch;font-size:clamp(16px,1.7vw,19px);color:var(--mute)}
+.rail,.chips{display:none}
+html.motion .stackx{height:calc(var(--n) * var(--ch) + 100vh - var(--h));height:calc(var(--n) * var(--ch) + 100svh - var(--h))}
+html.motion .stackx .sstage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));overflow:hidden}
+html.motion .stackx .shead{position:absolute;z-index:5;margin:0;padding:0;max-width:none}
+html.motion .fr{position:absolute;inset:0;pointer-events:none;opacity:0}
+html.motion .fr:first-of-type{opacity:1}
+html.motion .fr .ph{position:absolute}
+html.motion .fc{position:absolute;z-index:4;margin:0;padding:0;max-width:none;will-change:transform,opacity}
+html.motion .fr:not(:first-of-type) .fc{opacity:0}
+.rail{align-items:center;gap:6px;margin-top:16px;font:700 13px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.rail .rn{margin-right:10px;white-space:nowrap}.rail i{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.rail i.on{background:var(--blush)}
+html.motion .rail{display:flex}
+html.motion .stackx .shead h2{font-size:clamp(28px,3.4vw,46px)}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--rose)}
+.chip[aria-current="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+html.motion .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;pointer-events:auto}
+
+/* services: one house model, five conditions, same camera; the pictures cross-fade so the model seems to change in place */
+#services{--ch:120vh;background:radial-gradient(ellipse at 66% 52%,#2c2421 0%,#1a1513 60%,#120e0d 100%)}
+/* studio pictures: the outer edge of each picture feathers into the page, so no box edge shows */
+.ph.obj,.ph.cut{overflow:visible}
+html:not(.motion) .ph.obj img,html:not(.motion) .ph.cut img{max-width:900px;margin:0 auto}
+html.motion .ph.obj img,html.motion .ph.cut img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;will-change:transform}
+html.motion #services .shead{left:6vw;top:7vh;width:min(34vw,440px)}
+html.motion #services .ph{left:38vw;right:2vw;top:3vh;bottom:3vh}
+html.motion #services .fc{left:6vw;width:min(34vw,440px);bottom:8vh}
+
+/* roof types: six clean samples; each comes forward in depth, then flies past as the next arrives */
+#types{--ch:105vh;background:radial-gradient(ellipse at 64% 50%,#2a211e 0%,#171210 62%,#100c0b 100%)}
+html.motion #types .shead{left:6vw;top:7vh;width:min(36vw,470px)}
+html.motion #types .ph{left:40vw;right:4vw;top:6vh;bottom:6vh;will-change:transform}
+html.motion #types .fc{left:6vw;width:min(36vw,470px);bottom:8vh}
+
+/* process: full-bleed photos, one 130vh chapter per step */
+#process{--ch:130vh;background:#000}
+html.motion #process .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,.86) 100%)}
+html.motion #process .ph{inset:0}
+html.motion #process .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+html.motion #process .shead{left:6vw;right:6vw;top:20px}
+html.motion #process .shead h2{font-size:clamp(24px,3vw,38px);margin:4px 0 0;max-width:none}
+html.motion #process .fc{left:6vw;right:6vw;bottom:7vh;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+html.motion #process .fc p{color:#f1e7e2}
+
+/* commercial */
+.commercial{background:linear-gradient(180deg,#120e0d,#1a1412);overflow:hidden}
+.commercial .wrap{display:grid;grid-template-columns:minmax(260px,.85fr) 1.3fr;gap:5vw;align-items:center}
+.comimg img{width:100%;height:auto}
+html.motion .comimg img{will-change:transform,opacity}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.pills li{padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700}
 
 /* signature: one roof comes apart into its six layers, then goes back together */
-.layers{background:radial-gradient(ellipse at 62% 55%,#fbf7f2 0%,#e7ddd3 65%,#d6cabe 100%)}
+.layers{background:radial-gradient(ellipse at 64% 55%,#3b2b26 0%,#211715 55%,#120e0d 100%)}
 .layers .stage{display:grid;grid-template-columns:minmax(240px,.8fr) 1.5fr;gap:4vw;align-items:center;padding:12vh 6vw}
 .stack{position:relative;width:100%;max-width:620px;justify-self:center}
 .pieces{position:relative;aspect-ratio:2000/1941}
-.piece{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 12px 14px rgba(40,25,15,.25))}
+.piece{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
 .tags{list-style:none;margin-top:18px}
-.tag{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-.tag i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--maroon)}
-.tag b{display:block;font-size:16px}.tag small{display:block;opacity:.72;font-size:14px;line-height:1.35}
-html.motion .layers{height:400vh}
+.tag{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tag i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--blush)}
+.tag b{display:block;font-size:16px;color:#fff}.tag small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+html.motion .layers{height:320vh}
 html.motion .layers .stage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));display:block;padding:0;overflow:hidden}
 html.motion .lhead{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(28vw,380px);z-index:2}
 html.motion .stack{position:absolute;left:38vw;top:16vh;width:38vw;max-width:none;transform-origin:50% 52%;will-change:transform}
@@ -112,54 +183,70 @@ html.motion .pieces{position:absolute;inset:0;aspect-ratio:auto}
 html.motion .piece{will-change:transform}
 html.motion .tags{position:absolute;inset:0;margin:0}
 html.motion .tag{position:absolute;left:0;top:0;width:max-content;align-items:center;gap:0;padding:0;border:0;opacity:0;pointer-events:none;will-change:transform,opacity}
-html.motion .tag i{position:relative;flex:none;width:60px;height:2px;border-radius:0}
-html.motion .tag i::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--maroon);box-shadow:0 0 0 3px #fff}
-html.motion .tag span{flex:none;background:#fff;padding:7px 12px;border-left:3px solid var(--maroon);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+html.motion .tag i{position:relative;flex:none;width:60px;height:2px;border-radius:0;background:linear-gradient(90deg,var(--blush),rgba(254,204,203,.45))}
+html.motion .tag i::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--blush);box-shadow:0 0 0 3px #1d1513}
+html.motion .tag span{flex:none;background:#211816;padding:7px 12px;border-left:3px solid var(--maroon);border-radius:0 8px 8px 0;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 html.motion .tag b{font-size:15px;line-height:1.2}html.motion .tag small{font-size:12.5px}
 html.motion .stack.brief .tag small{display:none}
 
-/* process: pinned, one picture per step */
-.process .stage{display:grid;gap:2px;background:#000}
-.pslide{position:relative;min-height:70vh;overflow:hidden}
-.pslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pslide .cap{position:absolute;left:0;right:0;bottom:0;padding:18vh 6vw 7vh;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82))}
-.pslide .n{font:700 14px Lato,sans-serif;letter-spacing:.2em;color:var(--blush)}
-.pslide h3{font-size:clamp(28px,4.4vw,52px);margin:6px 0 8px}
-.pslide p{max-width:44ch;font-size:clamp(16px,1.8vw,20px);opacity:.9}
-.pbar{display:none;position:absolute;top:16px;left:6vw;right:6vw;gap:6px;z-index:2}
-.pbar i{flex:1;height:3px;background:rgba(255,255,255,.25)}.pbar i.on{background:var(--blush)}
-html.motion .process{height:calc(var(--n) * 100vh)}
-html.motion .process .stage{position:sticky;top:var(--h);height:calc(100svh - var(--h));display:block;overflow:hidden}
-html.motion .pslide{position:absolute;inset:0;min-height:0;opacity:0;transition:opacity .6s}
-html.motion .pslide.on{opacity:1}
-html.motion .pslide img{transform:scale(1.08);transition:transform 6s linear}
-html.motion .pslide.on img{transform:scale(1)}
-html.motion .pbar{display:flex}
+/* gallery: nine tiles at three depths; nearer tiles move faster as you scroll */
+.gallery{background:var(--bg);padding-bottom:14vh;overflow:hidden;perspective:1400px}
+.gallery .wrap{padding-bottom:5vh}
+.galnote{font-size:13px;color:var(--mute);margin-top:4px}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,26px);max-width:1280px;margin:0 auto;padding:0 5vw;transform-origin:50% 0}
+.tile{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:translateY(var(--ty,0px)) scale(var(--s,1))}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile[data-z="0"]{--s:.88;filter:brightness(.8)}.tile[data-z="1"]{--s:.94}.tile[data-z="2"]{--s:1}
+html.motion .tile{will-change:transform}
+html.motion .wall{will-change:transform}
+#lightbox{margin:auto;max-width:min(1280px,94vw);width:100%;padding:0;border:0;border-radius:16px;background:#0d0a09;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lightbox::backdrop{background:rgba(5,3,3,.82)}
+#lightbox img{width:100%;height:auto;max-height:78vh;object-fit:contain;background:#000}
+#lightbox p{padding:12px 18px 16px;font-size:15px;color:var(--mute)}
+#lightbox .close{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 
-/* the result */
-.rain{color:#fff;background:#111}
-.rain .stage{position:relative;min-height:calc(100svh - var(--h));display:flex;align-items:flex-end;overflow:hidden}
-.rain .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:50% 45%}
-.rain .tint{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.04) 40%,rgba(0,0,0,.74))}
-.rain .wrap{position:relative;z-index:1;width:100%;padding-bottom:9vh}
-/* the result: a real clip of rain draining through the gutters, then stopping, scrubbed by scroll; it stops exactly where the scroll stops */
-html.motion .rain{height:230vh}
-html.motion .rain .stage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));min-height:0}
-.rain .film,.rain .frames{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .5s ease;pointer-events:none}
-.rain.byvideo.filmed .film,.rain.byframes.filmed .frames{opacity:1}
+/* service areas: Montana tilts flat as the three pins drop */
+.areas{background:radial-gradient(ellipse at 58% 62%,#2a1f1c 0%,#151110 66%)}
+.areas .astage{position:relative;min-height:calc(100svh - var(--h));display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;align-items:center;gap:4vw;padding:8vh 6vw;overflow:hidden}
+html.motion .areas{height:175vh}
+html.motion .areas .astage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));min-height:0}
+.map{perspective:1100px}
+.map svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 62%}
+html.motion .map svg{will-change:transform}
+.mt{fill:#2e2120;stroke:var(--rose);stroke-width:2.4;stroke-linejoin:round}
+.mt-side{fill:#4a1719}
+.route{fill:none;stroke:var(--blush);stroke-width:3.5;stroke-linecap:round}
+.pin circle{fill:var(--maroon);stroke:#fff;stroke-width:3}
+.pin text{fill:#fff;font:700 24px Lato,system-ui,sans-serif;paint-order:stroke;stroke:#120e0d;stroke-width:5px}
+.citylist{list-style:none;display:grid;gap:12px;margin-top:22px}
+.citylist li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);transition:background .4s,border-color .4s}
+.citylist li.on{background:rgba(130,52,51,.28);border-color:rgba(254,204,203,.4)}
+.citylist b{display:block;font:700 22px Arsenal,Georgia,serif;color:#fff}
+.citylist small{color:var(--mute);font-size:14px}
 
-/* promise: tinted assurance bar */
-.promise .wrap{padding-bottom:6vh}
-.assurance{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 0;padding:24px 4vw;
-  background:linear-gradient(100deg,#2b0e0e,#823433 50%,#2b0e0e);color:#fff;border-block:1px solid rgba(254,204,203,.35)}
-.assurance li{display:flex;align-items:center;gap:22px;padding:6px 0 6px 22px;transition:opacity .5s,transform .5s}
-.assurance li::before{content:"";flex:none;width:8px;height:8px;background:var(--blush);transform:rotate(45deg)}
-.assurance li:first-child{padding-left:0}.assurance li:first-child::before{display:none}
-.assurance b{display:block;font-family:Arsenal,Georgia,serif;font-size:21px;line-height:1.15}
-.assurance small{display:block;font-size:14px;opacity:.82}
-html.motion .assurance li{opacity:.25;transform:translateY(8px)}
-html.motion .assurance li.on{opacity:1;transform:none}
-.quote{font-size:13px;opacity:.6;max-width:1180px;margin:16px auto 0;padding:0 6vw 10vh}
+/* promise: a full maroon band that lights up item by item */
+.promise{background:radial-gradient(ellipse at 28% 0%,#a5463f 0%,#823433 36%,#43151a 100%);color:#fff;overflow:hidden}
+.promise .wrap{padding:11vh 6vw 3vh;text-align:center}
+.promise h2{font-size:clamp(40px,6vw,78px);margin:10px auto 8px;max-width:none}
+.assurance{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1180px;margin:0 auto;padding:3vh 6vw 4vh}
+.assurance li{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(254,204,203,.24);text-align:left;transition:opacity .5s,transform .5s,background .5s}
+.assurance li::before{content:"";flex:none;width:14px;height:14px;margin-top:8px;background:var(--blush);transform:rotate(45deg);box-shadow:0 0 0 5px rgba(254,204,203,.18)}
+.assurance b{display:block;font:700 clamp(21px,2vw,26px)/1.15 Arsenal,Georgia,serif}
+.assurance small{display:block;margin-top:4px;font-size:15px;color:#f6dcdc}
+html.motion .assurance li{opacity:.2;transform:translateY(14px)}
+html.motion .assurance li.on{opacity:1;transform:none;background:rgba(0,0,0,.26)}
+.promise .quote{text-align:center;font-size:13px;color:#f1c9c8;padding:0 6vw 9vh}
+
+/* FAQ */
+.faq{background:var(--bg)}
+.faq .wrap{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:16px 0;font:700 clamp(18px,1.9vw,21px)/1.3 Lato,system-ui,sans-serif;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:28px;line-height:1;color:var(--blush);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--mute);max-width:62ch}
 
 /* scenic request form */
 .area{position:relative;isolation:isolate;color:#fff;display:grid;grid-template-columns:1fr min(42vw,480px);gap:42px 5vw;align-items:center;min-height:100svh;
@@ -171,25 +258,52 @@ html.motion .quotewrap.pinned .area{position:sticky;top:var(--h);min-height:0;he
 .area .atint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,10,.88) 0%,rgba(18,10,10,.08) 26%,rgba(30,14,14,.2) 55%,rgba(22,10,10,.86) 100%),linear-gradient(90deg,rgba(26,10,10,.62),rgba(26,10,10,0) 62%)}
 .valley{text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .valley h2{font-size:clamp(40px,5vw,74px);margin:12px 0 10px;max-width:13ch}
-.valley .lead{opacity:.95}
+.valley .lead{color:#f3ebe6}
 .valley .tel{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:20px;font-weight:700;font-size:clamp(20px,2vw,24px);text-decoration:none}
 .valley .tel svg{width:22px;height:22px}
 .valley small{display:block;opacity:.8;font-size:14px}
 #lead{background:linear-gradient(145deg,#fffaf8,#f3e3e0);color:#2a1414;border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 26px 64px rgba(0,0,0,.45)}
-#lead h3{font-size:clamp(26px,2.4vw,34px)}
-#lead .note{margin:6px 0 14px;font-size:14px;color:#6b4a47;opacity:1}
+#lead h3{font-size:clamp(26px,2.4vw,34px);color:#2a1414}
+#lead .note{margin:6px 0 14px;font-size:14px;color:#6b4a47}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
 #lead label{display:block;margin-top:12px;font-size:14px;font-weight:700}
 #lead input{display:block;width:100%;min-height:48px;padding:11px 13px;margin-top:5px;border-radius:10px;background:#fff;color:#2a1414;border:1px solid #d2b6b2;font:400 16px/1.4 Lato,system-ui,sans-serif}
 #lead input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.2)}
 #lead input:focus-visible{outline:3px solid rgba(130,52,51,.3);outline-offset:1px;border-color:var(--maroon)}
 #lead button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:linear-gradient(100deg,#9d403e,#5c201f);color:#fff;font:700 17px Lato,sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(92,32,31,.35)}
-.note{font-size:13px;opacity:.7;margin-top:10px}
 .ok{display:none;margin-top:14px;padding:12px 14px;background:#fff;border-left:3px solid var(--maroon);border-radius:8px;font-size:15px}
-footer{background:#000;color:#bbb;padding:40px 6vw calc(40px + env(safe-area-inset-bottom));font-size:15px}
+
+/* footer */
+footer{background:#0a0807;color:#bdb2ab;padding:56px 6vw calc(40px + env(safe-area-inset-bottom));font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;max-width:1180px;margin:0 auto}
+footer h3{font:700 13px Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--blush);margin-bottom:10px}
 footer a{color:#fff}
+footer ul{list-style:none}footer li{margin:4px 0}
+.fine{max-width:1180px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8d817a}
 
 @media(max-width:899px){
+  #process{--ch:115vh}#services{--ch:112vh}#types{--ch:100vh}
+  html.motion #services .shead,html.motion #types .shead{left:5vw;right:5vw;top:2.4vh;width:auto}
+  html.motion .stackx .shead h2{font-size:clamp(22px,6.4vw,30px);margin:4px 0 0}
+  html.motion #services .shead .lead,html.motion #types .shead .lead{display:none}
+  html.motion #services .rail,html.motion #process .rail{margin-top:10px}
+  html.motion #services .ph{left:3vw;right:3vw;top:15vh;bottom:37vh}
+  html.motion #services .fc{left:5vw;right:5vw;width:auto;bottom:4vh}
+  html.motion #types .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -5vw 0;padding:0 5vw}
+  html.motion #types .chips::-webkit-scrollbar{display:none}
+  html.motion #types .ph{left:8vw;right:8vw;top:24vh;bottom:32vh}
+  html.motion #types .fc{left:5vw;right:5vw;width:auto;bottom:4vh}
+  .fc h3{font-size:clamp(24px,6.4vw,34px)}
+  .fc p{font-size:15.5px;line-height:1.5}
+  .commercial .wrap{grid-template-columns:1fr}
+  .wall{grid-template-columns:1fr 1fr}
+  .areas .astage{grid-template-columns:1fr;align-content:center;gap:2vh;padding:4vh 6vw}
+  .areas h2{font-size:clamp(28px,8vw,40px)}
+  .areas .lead{font-size:15.5px}
+  .citylist{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .citylist li{padding:10px}.citylist b{font-size:17px}.citylist small{display:none}
+  .assurance{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
   .area{grid-template-columns:1fr;padding:clamp(120px,30vw,220px) 5vw 60px;gap:26px}
   .valley{text-align:center}.valley h2{margin-left:auto;margin-right:auto;font-size:clamp(34px,9vw,56px)}
   #lead{width:min(100%,520px);margin:0 auto}
@@ -197,25 +311,27 @@ footer a{color:#fff}
   html.motion .lhead{left:5vw;right:5vw;top:2.5vh;transform:none;width:auto}
   html.motion .lhead h2{font-size:clamp(26px,7vw,40px);margin:4px 0 6px}
   html.motion .lhead .lead{font-size:15px;line-height:1.4}
-  html.motion .piece{filter:drop-shadow(0 6px 6px rgba(40,25,15,.25))}
+  html.motion .piece{filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
   html.motion .tag span{padding:4px 8px}
   html.motion .tag b{font-size:13px;line-height:1.15}html.motion .tag small{font-size:11.5px;line-height:1.25}
 }
-@media(max-width:700px){
-  .assurance{flex-direction:column;align-items:flex-start;padding:22px 7vw}
-  .assurance li,.assurance li:first-child{padding-left:0}
-  .assurance li:first-child::before{display:block}
-}
+@media(max-width:560px){.assurance{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+@media(max-width:360px){.wall{grid-template-columns:1fr}}
 @media(max-width:420px){.grid2{grid-template-columns:1fr}}
-@media(max-height:560px) and (max-width:899px){html.motion .lhead .lead{display:none}}
-@media(prefers-reduced-motion:reduce){.belt .track{animation:none}.pause{display:none}.belt{white-space:normal;padding:12px 16px;text-align:center}.belt span[aria-hidden]{display:none}}
+@media(max-height:560px) and (max-width:899px){html.motion .lhead .lead{display:none}html.motion #services .rail{display:none}}
+@media(max-height:700px) and (max-width:899px){html.motion #types .chips{display:none}html.motion .fc p{font-size:14.5px;line-height:1.45}}
+@media(max-height:800px) and (min-width:900px){html.motion .stackx .shead .lead{display:none}}
+@media(prefers-reduced-motion:reduce){.belt .track{animation:none}.pause{display:none}.belt{white-space:normal;padding:12px 16px;text-align:center}.belt span[aria-hidden]{display:none}.tile img{transition:none}}
 </style>
 </head>
 <body>
 <div class="demo" role="note">Concept preview by Forever Gold AI for Platinum Peak Roofing. Not the official site. The form sends nothing.</div>
 <header>
-  <div class="brand">Platinum Peak Roofing<small>Billings · Bozeman · Butte</small></div>
-  <nav class="nav" aria-label="Sections"><a href="#layers">Roof layers</a><a href="#process">Our process</a><a href="#quote">Free consultation</a></nav>
+  <a class="brand" href="#top" aria-label="Platinum Peak Roofing, back to the top">
+    <svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 27 L15 8 L21 16.5 L27 6 L38 27 Z" fill="none" stroke="#fecccb" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.5 27 L15 18 L19.5 24.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span><b>Platinum Peak</b><small>Roofing<span class="bc"> · Billings · Bozeman · Butte</span></small></span>
+  </a>
+  <nav class="nav" aria-label="Sections"><a href="#services">Services</a><a href="#types">Roof types</a><a href="#process">Process</a><a href="#gallery">Gallery</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></nav>
   <a class="call" href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
     <span>Call Now</span><span class="num">&nbsp;(406) 491-1406</span>
@@ -223,7 +339,7 @@ footer a{color:#fff}
 </header>
 
 <main>
-<section class="hero" id="top" aria-label="A Montana home under a new metal roof">
+<section class="hero" id="top" aria-label="A Montana home and its roof">
   <div class="stage">
     <div class="planes" id="planes" aria-hidden="true">
       <img src="img/h0-sky.webp" alt="" fetchpriority="high"><img src="img/h1-mtn.webp" alt=""><img src="img/h2-cliff.webp" alt=""><img src="img/h3-meadow-r4.webp" alt=""><img src="img/h4-house.webp" alt=""><img src="img/h5-near.webp" alt="">
@@ -233,8 +349,8 @@ footer a{color:#fff}
     <div class="copy" id="heroCopy">
       <div class="kicker">Billings · Bozeman · Butte</div>
       <h1>A Montana roof, done right the first time.</h1>
-      <p>Repairs, replacements, new construction and metal roofing from Billings to Butte.</p>
-      <div class="cta"><a class="btn p" href="#quote">Get a free consultation</a><a class="btn g" href="#layers">See how it's built</a></div>
+      <p>Roof repairs, replacements, new roof construction and preventative maintenance for homes and businesses.</p>
+      <div class="cta"><a class="btn p" href="#quote">Book a consultation</a><a class="btn g" href="#services">See what we fix</a></div>
     </div>
     <div class="cue" aria-hidden="true">Scroll</div>
   </div>
@@ -242,8 +358,8 @@ footer a{color:#fff}
 
 <div class="strip" role="region" aria-label="Highlights">
   <div class="belt"><div class="track">
-    <span>Licensed &amp; certified</span><span>On-time service</span><span>Trained crews</span><span>Extended warranties</span><span>Satisfaction guarantee</span><span>Metal roofing</span>
-    <span aria-hidden="true">Licensed &amp; certified</span><span aria-hidden="true">On-time service</span><span aria-hidden="true">Trained crews</span><span aria-hidden="true">Extended warranties</span><span aria-hidden="true">Satisfaction guarantee</span><span aria-hidden="true">Metal roofing</span>
+    <span>No-obligation consultations</span><span>Roof repair</span><span>New roofs &amp; replacements</span><span>Hail &amp; storm damage</span><span>Commercial roofing</span><span>Gutters</span><span>Licensed &amp; certified</span><span>Extended warranties</span>
+    <span aria-hidden="true">No-obligation consultations</span><span aria-hidden="true">Roof repair</span><span aria-hidden="true">New roofs &amp; replacements</span><span aria-hidden="true">Hail &amp; storm damage</span><span aria-hidden="true">Commercial roofing</span><span aria-hidden="true">Gutters</span><span aria-hidden="true">Licensed &amp; certified</span><span aria-hidden="true">Extended warranties</span>
   </div></div>
   <button class="pause" type="button" aria-pressed="false" aria-label="Pause the moving highlights">Pause</button>
 </div>
@@ -267,8 +383,8 @@ footer a{color:#fff}
 <section class="scene3d" id="hail" aria-label="Hail damage" data-depth="[[0.5,0.55,1.05],[0.5,0.62,1.28]]" data-focus="0.5 0.58">
   <div class="stage">
     <div class="dstage">
-      <img class="flat" src="img/s03-r5.webp" alt="Hailstones melting on an asphalt roof, with bruised shingles and knocked-off granules, as the storm clears over the Montana prairie" loading="lazy">
-      <div class="dplanes" aria-hidden="true"><img data-src="img/s03-r5-0.webp" alt=""><img data-src="img/s03-r5-1.webp" alt=""></div>
+      <img class="flat" src="img/s03-r6.webp" alt="Round hailstones scattered and bouncing across an asphalt roof, with bruised shingles and knocked-off granules, as the storm clears over the Montana prairie" loading="lazy">
+      <div class="dplanes" aria-hidden="true"><img data-src="img/s03-r5-0.webp" alt=""><img data-src="img/s03-r6-1.webp" alt=""></div>
       <canvas aria-hidden="true"></canvas>
     </div>
     <div class="tint"></div>
@@ -280,20 +396,53 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="stackx" id="services" data-mode="morph" style="--n:5" aria-labelledby="svc-h">
+  <div class="sstage">
+    <div class="shead">
+      <div class="eyebrow">Roofing services</div>
+      <h2 id="svc-h">One house. Every roof problem we fix.</h2>
+      <p class="lead">Keep scrolling: the same home, five jobs.</p>
+      <div class="rail" aria-hidden="true"><span class="rn">Service <b>1</b> of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <figure class="fr"><div class="ph obj"><img src="img/svc-1.webp" alt="Model of a Montana ranch home with storm-damaged and missing shingles, a broken branch on the roof and shingle debris in the yard" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Hail &amp; storm damage</div><h3>Dented by hail or opened up by wind.</h3><p>We fix the damage, and a thorough roof inspection with a report of our findings can help speed up your insurance claim.</p></figcaption></figure>
+    <figure class="fr"><div class="ph obj"><img src="img/svc-2.webp" alt="The same home with the damaged section covered by a blue tarp held flat by wooden boards" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Emergency roof repair</div><h3>Storm damage can't wait.</h3><p>Leaks, fallen trees and holes. We patch holes, secure water-damaged areas and fasten waterproof tarps, then plan the permanent fix. Call (406) 491-1406.</p></figcaption></figure>
+    <figure class="fr"><div class="ph obj"><img src="img/svc-3.webp" alt="The same home with the damaged area replaced by new matching shingles" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Roof repair</div><h3>Fix the spot, not the whole roof.</h3><p>Leaks, missing or cracked shingles, wet spots, moss and weather damage. When a roof leaks, usually only the affected area needs repair.</p></figcaption></figure>
+    <figure class="fr"><div class="ph obj"><img src="img/svc-4.webp" alt="The same home mid-replacement: half the roof stripped to the plywood deck with new underlayment going down, half in new shingles" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">New roofs &amp; replacements</div><h3>When it's time, a whole new roof.</h3><p>New roof construction and full replacements. An asphalt shingle roof can be replaced in as little as a day or two; metal and other materials can take up to a week or more.</p></figcaption></figure>
+    <figure class="fr"><div class="ph obj"><img src="img/svc-5.webp" alt="The same home finished: a new shingle roof with white gutters and downspouts" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Maintenance &amp; gutters</div><h3>Then we keep it that way.</h3><p>Regularly scheduled or one-time maintenance adds years to a roof. We recommend gutter cleaning twice a year, in fall and spring, and we install new gutters, gutter guards, soffit and fascia.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="commercial" id="commercial" aria-labelledby="com-h">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Commercial roofing</div>
+      <h2 id="com-h">Roofing for Montana businesses.</h2>
+      <p class="lead">Full-service commercial roofing: fast repairs, quality roof construction and ongoing maintenance, with flexible scheduling and transparent quotes.</p>
+      <ul class="pills" aria-label="Commercial roof types"><li>Shingle</li><li>Flat</li><li>EPDM</li><li>Metal</li><li>And more</li></ul>
+    </div>
+    <div class="comimg"><img src="img/com-1.webp" alt="Model of a one-story brick commercial building with a flat white membrane roof, parapet walls, a rooftop unit and roof drains" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
 <section class="layers" id="layers" aria-label="What goes into the roof">
   <div class="stage">
     <div class="lhead">
       <div class="eyebrow">What's under a roof done right</div>
-      <h2>Every layer has a job.</h2>
+      <h2>Every layer counts.</h2>
       <p class="lead">One roof on the outside. Six layers underneath. Keep scrolling and we'll take it apart.</p>
     </div>
     <div class="stack" id="stack">
-      <div class="pieces" role="img" aria-label="A metal roof separating into its layers: rafters, plywood deck, ice and water shield, synthetic underlayment, standing-seam metal panels and ridge cap">
-        <img class="piece" src="img/roof-1.webp" alt=""><img class="piece" src="img/roof-2.webp" alt=""><img class="piece" src="img/roof-3.webp" alt=""><img class="piece" src="img/roof-4.webp" alt=""><img class="piece" src="img/roof-5.webp" alt=""><img class="piece" src="img/roof-6.webp" alt="">
+      <div class="pieces" role="img" aria-label="An asphalt shingle roof separating into its layers: rafters, plywood deck, ice and water shield, synthetic underlayment, architectural shingles and ridge cap">
+        <img class="piece" src="img/roof-1.webp" alt=""><img class="piece" src="img/roof-2.webp" alt=""><img class="piece" src="img/roof-3.webp" alt=""><img class="piece" src="img/roof-4.webp" alt=""><img class="piece" src="img/roof-5-r6.webp" alt=""><img class="piece" src="img/roof-6-r6.webp" alt="">
       </div>
       <ol class="tags">
-        <li class="tag" data-p="5"><i></i><span><b>Ridge cap</b><small>Seals the peak</small></span></li>
-        <li class="tag" data-p="4"><i></i><span><b>Standing-seam metal panels</b><small>Sheds snow, rain and hail</small></span></li>
+        <li class="tag" data-p="5"><i></i><span><b>Ridge cap</b><small>Seals the peak over the ridge vent</small></span></li>
+        <li class="tag" data-p="4"><i></i><span><b>Architectural shingles</b><small>Sheds snow, rain and hail</small></span></li>
         <li class="tag" data-p="3"><i></i><span><b>Synthetic underlayment</b><small>A second barrier across the whole roof</small></span></li>
         <li class="tag" data-p="2"><i></i><span><b>Ice &amp; water shield</b><small>Seals the eaves where ice dams form</small></span></li>
         <li class="tag" data-p="1"><i></i><span><b>Plywood roof deck</b><small>Sound sheathing, replaced where soft</small></span></li>
@@ -303,45 +452,118 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="process" id="process" style="--n:6" aria-label="How a project goes">
-  <div class="stage">
-    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pslide"><img src="img/s04.webp" alt="Roofer on a ladder inspecting a roof while the homeowner watches" loading="lazy"><div class="cap"><div class="n">STEP 01</div><h3>We listen, then inspect.</h3><p>A no-obligation consultation built around what you need, what you want and your budget.</p></div></div>
-    <div class="pslide"><img src="img/s06.webp" alt="Crew in harnesses tearing off old shingles into a trailer" loading="lazy"><div class="cap"><div class="n">STEP 02</div><h3>Old roof off, down to the deck.</h3><p>Debris goes straight into the trailer, not your flower beds.</p></div></div>
-    <div class="pslide"><img src="img/s07.webp" alt="Roofer rolling underlayment over new plywood deck" loading="lazy"><div class="cap"><div class="n">STEP 03</div><h3>Deck and barriers go down.</h3><p>Ice and water shield at the eaves, underlayment across the field.</p></div></div>
-    <div class="pslide"><img src="img/s08-r5.webp" alt="Two roofers setting a full-length standing-seam metal panel" loading="lazy" style="object-position:58% 50%"><div class="cap"><div class="n">STEP 04</div><h3>The new roof goes on.</h3><p>Shingle or standing-seam metal, installed by trained, qualified crews.</p></div></div>
-    <div class="pslide"><img src="img/s09-r4.webp" alt="Gloved hands fitting metal flashing around a brick chimney" loading="lazy"><div class="cap"><div class="n">STEP 05</div><h3>Details sealed tight.</h3><p>Flashing around chimneys and walls, where most leaks start.</p></div></div>
-    <div class="pslide"><img src="img/s10.webp" alt="Roofer clearing autumn leaves from a gutter" loading="lazy"><div class="cap"><div class="n">STEP 06</div><h3>We keep it that way.</h3><p>Preventative maintenance catches small problems before winter does.</p></div></div>
+<section class="stackx" id="types" data-mode="depth" style="--n:6" aria-labelledby="typ-h">
+  <div class="sstage">
+    <div class="shead">
+      <div class="eyebrow">Types of roofs</div>
+      <h2 id="typ-h">Six roof systems we install and repair.</h2>
+      <p class="lead">Each one built from the deck up.</p>
+      <div class="chips" role="group" aria-label="Jump to a roof type"><button class="chip" type="button" aria-current="true">Shingle</button><button class="chip" type="button" aria-current="false">Metal</button><button class="chip" type="button" aria-current="false">Flat</button><button class="chip" type="button" aria-current="false">EPDM</button><button class="chip" type="button" aria-current="false">Modified bitumen</button><button class="chip" type="button" aria-current="false">Tar &amp; gravel</button></div>
+    </div>
+    <figure class="fr"><div class="ph cut"><img src="img/typ-1.webp" alt="Sample of an architectural asphalt shingle roof, with underlayment and plywood deck showing in the cut edge" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Most Montana homes</div><h3>Asphalt shingle</h3><p>Premium-quality shingles with a long lifespan, low lifecycle costs and easy upkeep. Shingle replacement, leak repair and damage protection.</p></figcaption></figure>
+    <figure class="fr"><div class="ph cut"><img src="img/typ-2.webp" alt="Sample of a dark standing-seam metal roof over underlayment and deck" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Five styles</div><h3>Metal</h3><p>Standing seam, metal shingle, metal tile, corrugated and metal shake. Installed, then repaired and maintained: leaks, dents, debris and loose panels.</p></figcaption></figure>
+    <figure class="fr"><div class="ph cut"><img src="img/typ-3.webp" alt="Sample of a flat roof corner with a parapet wall, a roof drain and a single-ply membrane over insulation" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Commercial and residential</div><h3>Flat</h3><p>Repairs for leaks, cracks, holes and moss, plus a protective, preventative maintenance program.</p></figcaption></figure>
+    <figure class="fr"><div class="ph cut"><img src="img/typ-4.webp" alt="Sample of a black EPDM rubber membrane roof with a taped seam over insulation board" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Rubber membrane</div><h3>EPDM</h3><p>Installed quickly and efficiently, with less upkeep. EPDM repairs, maintenance and annual inspections.</p></figcaption></figure>
+    <figure class="fr"><div class="ph cut"><img src="img/typ-5.webp" alt="Sample of a modified bitumen roof with a granulated cap sheet and lapped seams" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Fiberglass and rubber modifiers</div><h3>Modified bitumen</h3><p>A longer lifespan, energy savings and low maintenance costs. Installation and maintenance.</p></figcaption></figure>
+    <figure class="fr"><div class="ph cut"><img src="img/typ-6.webp" alt="Sample of a tar and gravel built-up roof with pea gravel and felt plies showing in the cut edge" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Built-up roofing</div><h3>Tar &amp; gravel</h3><p>Coal tar, tar paper and gravel ballast. Annual inspections, leak and hole repair, patching and reballasting.</p></figcaption></figure>
   </div>
 </section>
 
-<section class="rain" id="rain" aria-label="The result">
-  <div class="stage">
-    <img class="photo" src="img/s11-r5.webp" alt="Rain on a new metal roof draining through the gutters and downspouts while the home stays warm and dry" loading="lazy">
-    <video class="film" data-src="img/rain-r5.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <canvas class="frames" aria-hidden="true"></canvas>
-    <div class="tint"></div>
-    <div class="wrap">
-      <div class="eyebrow">The result</div>
-      <h2>Rain on the roof. Not in the house.</h2>
-      <p class="lead" style="opacity:.92">A roof you stop thinking about.</p>
+<section class="stackx" id="process" data-mode="fade" style="--n:6" aria-labelledby="pro-h">
+  <div class="sstage">
+    <div class="shead">
+      <div class="eyebrow">How a roof job goes</div>
+      <h2 id="pro-h">Six steps, start to finish.</h2>
+      <div class="rail" aria-hidden="true"><span class="rn">Step <b>1</b> of 6</span><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <figure class="fr"><div class="ph"><img src="img/s04.webp" alt="Roofer on a ladder inspecting a roof while the homeowner watches" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Step 01</div><h3>We listen, then inspect.</h3><p>It starts with a no-obligation consultation and a close look at your roof.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/s06.webp" alt="Crew in harnesses tearing off old shingles into a trailer" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Step 02</div><h3>Old roof off, down to the deck.</h3><p>The old shingles come off so the deck underneath can be checked and repaired.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/s07-r6.webp" alt="A roofer unrolling synthetic underlayment across a new plywood deck, parallel to the eave, above the ice and water shield" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Step 03</div><h3>Deck and barriers go down.</h3><p>Ice and water shield along the eaves, then underlayment rolled across the deck, each row lapping the one below.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/s08-r6.webp" alt="Gloved hands fastening an architectural shingle with a coil roofing nailer along a chalk line" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Step 04</div><h3>The new roof goes on.</h3><p>Shingles fastened course by course along a chalk line, or standing-seam metal if you choose it.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/s09-r6.webp" alt="Gloved hands running a bead of sealant along the top edge of the flashing on a brick chimney" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Step 05</div><h3>Details sealed tight.</h3><p>Flashing worked in around chimneys and walls, then sealed along the top edge.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/s10-r6.webp" alt="A roofer in a harness using a backpack leaf blower to clear leaves from a roof valley toward the gutter" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Step 06</div><h3>We keep it that way.</h3><p>Preventative maintenance clears debris and catches small problems before winter does.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="gallery" id="gallery" aria-labelledby="gal-h">
+  <div class="wrap rv">
+    <div class="eyebrow">Gallery</div>
+    <h2 id="gal-h">Roofing, up close.</h2>
+    <p class="galnote">Concept images for this preview. On the live site, these become your own job photos.</p>
+  </div>
+  <div class="wall">
+    <button class="tile" type="button" data-z="2"><img src="img/gal-1.webp" alt="A coil roofing nailer fastening a charcoal architectural shingle" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="0"><img src="img/gal-2.webp" alt="A roofer in a harness setting a new course of brown shingles" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="1"><img src="img/gal-3.webp" alt="A dark metal shingle roof with two stacked-stone chimneys against a blue sky" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="1"><img src="img/gal-4.webp" alt="A roofer in a harness walking a ridge under a big Montana sky" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="2"><img src="img/gal-5.webp" alt="A timber mountain home with a standing-seam metal roof and snow-capped peaks behind" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="0"><img src="img/gal-6.webp" alt="Gloved hands setting interlocking bronze metal shingle panels over battens" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="0"><img src="img/gal-7.webp" alt="Close-up of new charcoal shingle granules in the sun" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="1"><img src="img/gal-8.webp" alt="A roof mid-build with rafters, decking, ladders and valley flashing" loading="lazy" decoding="async"></button>
+    <button class="tile" type="button" data-z="2"><img src="img/gal-9.webp" alt="A finished shingle roof with new white gutters, sandstone rimrocks behind" loading="lazy" decoding="async"></button>
+  </div>
+</section>
+
+<section class="areas" id="areas" aria-labelledby="area-h">
+  <div class="astage">
+    <div>
+      <div class="eyebrow">Service areas</div>
+      <h2 id="area-h">Billings, Bozeman and Butte.</h2>
+      <p class="lead">Every service on this page, in all three cities.</p>
+      <ul class="citylist"><li><b>Billings</b><small>Home base</small></li><li><b>Bozeman</b><small>Every service</small></li><li><b>Butte</b><small>Every service</small></li></ul>
+    </div>
+    <div class="map">
+      <svg viewBox="-20 -30 860 520" role="img" aria-label="Map of Montana with Billings, Bozeman and Butte marked">
+        <path class="mt-side" d="M0,14 L819,14 L819,414 L341,414 L341,466 L317,441 L290,463 L249,469 L219,478 L191,434 L174,407 L153,354 L143,344 L119,367 L102,358 L112,314 L106,249 L89,244 L51,188 L21,169 L22,144 L0,116 Z"/>
+        <path class="mt" d="M0,0 L819,0 L819,400 L341,400 L341,452 L317,427 L290,449 L249,455 L219,464 L191,420 L174,393 L153,340 L143,330 L119,353 L102,344 L112,300 L106,235 L89,230 L51,174 L21,155 L22,130 L0,102 Z"/>
+        <path class="route" d="M515,322 C460,330 400,334 342,332 C310,330 280,330 240,300"/>
+        <g class="pin"><circle cx="515" cy="322" r="11"/><text x="533" y="314">Billings</text></g>
+        <g class="pin"><circle cx="342" cy="332" r="11"/><text x="330" y="372" text-anchor="middle">Bozeman</text></g>
+        <g class="pin"><circle cx="240" cy="300" r="11"/><text x="226" y="290" text-anchor="end">Butte</text></g>
+      </svg>
     </div>
   </div>
 </section>
 
 <section class="promise" aria-labelledby="promise-h">
-  <div class="wrap">
+  <div class="wrap rv">
     <div class="eyebrow">Our promise</div>
     <h2 id="promise-h">What you can count on.</h2>
   </div>
   <ul class="assurance" id="assurance">
+    <li><span><b>No-obligation consultation</b><small>Inspections and estimates, no obligation.</small></span></li>
     <li><span><b>On time</b><small>We stick to our deadlines.</small></span></li>
-    <li><span><b>Trained crews</b><small>Qualified, licensed and certified.</small></span></li>
-    <li><span><b>Fast turnarounds</b><small>Less disruption at home.</small></span></li>
-    <li><span><b>Extended warranties</b><small>Ask about terms for your roof.</small></span></li>
-    <li><span><b>100% satisfaction</b><small>Not done until you're satisfied.</small></span></li>
+    <li><span><b>Trained crews</b><small>Trained and qualified crew members.</small></span></li>
+    <li><span><b>Fast turnarounds</b><small>Fast repairs and quick installs.</small></span></li>
+    <li><span><b>Extended warranties</b><small>Ask about the terms for your roof.</small></span></li>
+    <li><span><b>Satisfaction guarantee</b><small>A complete customer satisfaction guarantee.</small></span></li>
   </ul>
   <p class="quote">Promises as stated on platinumpeakroofing.com.</p>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Questions</div><h2 id="faq-h">Roofing questions, answered.</h2></div>
+    <details><summary>If my roof leaks, do I need a whole new roof?</summary><p>Usually not. In most cases only the affected area is repaired, unless the roof is past its prime.</p></details>
+    <details><summary>How can I tell if my roof needs to be replaced?</summary><p>Dark patches or bald spots, curling or missing shingles, sagging and moss growth are the common signs. Call for an inspection.</p></details>
+    <details><summary>How long does it take to replace a roof?</summary><p>An asphalt shingle roof can be done in as little as a day or two. Metal and other materials can take up to a week or more.</p></details>
+    <details><summary>What do you do after a storm damages a roof?</summary><p>We patch holes, secure water-damaged areas and fasten waterproof tarps if needed, then build a plan for the permanent fix.</p></details>
+    <details><summary>What's the best type of roof?</summary><p>It depends on your home and budget. Asphalt shingle is a good price-to-performance choice; wood shingles or metal suit higher budgets.</p></details>
+    <details><summary>How do I get an estimate?</summary><p>Call (406) 491-1406 or use the form below. We look at your roof's size, materials and labor, then give you a detailed, no-obligation quote.</p></details>
+    <details><summary>Which areas do you serve?</summary><p>Billings, Bozeman and Butte.</p></details>
+  </div>
 </section>
 
 <section class="quotewrap" id="quote" aria-labelledby="formtitle">
@@ -355,12 +577,12 @@ footer a{color:#fff}
   <div class="valley">
     <div class="eyebrow">From the Rims to the Rockies</div>
     <h2>Let's take a look at your roof.</h2>
-    <p class="lead">A free, no-obligation consultation for homeowners and builders in Billings, Bozeman and Butte.</p>
+    <p class="lead">A no-obligation consultation for homes and businesses in Billings, Bozeman and Butte.</p>
     <a class="tel" href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>(406) 491-1406</a>
     <small>Mon–Fri, 9–5</small>
   </div>
   <form id="lead" action="javascript:void(0)" novalidate aria-labelledby="formtitle">
-    <h3 id="formtitle">Free consultation</h3>
+    <h3 id="formtitle">No-obligation consultation</h3>
     <p class="note">Demo only. Use sample details. Nothing is sent.</p>
     <div class="grid2">
       <label for="fn">First name<input id="fn" name="first_name" autocomplete="given-name" required></label>
@@ -375,12 +597,18 @@ footer a{color:#fff}
 </section>
 </main>
 
+<dialog id="lightbox" aria-label="Gallery picture"><button class="close" type="button" aria-label="Close">&times;</button><img src="" alt=""><p></p></dialog>
+
 <footer>
-  <p><b style="color:#fff">Platinum Peak Roofing</b> · Billings, MT · <a href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406">(406) 491-1406</a></p>
-  <p style="margin-top:8px">Concept preview by Forever Gold AI.</p>
+  <div class="fgrid">
+    <div><h3>Platinum Peak Roofing</h3><p>Billings, MT</p><p><a href="tel:+14064911406" aria-label="Call Platinum Peak Roofing at (406) 491-1406">(406) 491-1406</a></p><p><a href="mailto:platinumpeakroofing@gmail.com">platinumpeakroofing@gmail.com</a></p></div>
+    <div><h3>Hours</h3><p>Mon–Fri, 9:00 to 5:00</p><p>Sat &amp; Sun closed</p></div>
+    <div><h3>Service areas</h3><ul><li>Billings</li><li>Bozeman</li><li>Butte</li></ul></div>
+    <div><h3>On this page</h3><ul><li><a href="#services">Services</a></li><li><a href="#commercial">Commercial</a></li><li><a href="#types">Roof types</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  </div>
+  <p class="fine">Concept preview by Forever Gold AI. Not the official Platinum Peak Roofing site.</p>
 </footer>
 
-<script src="film.js" defer></script>
 <script>
 (function(){
   'use strict';
@@ -493,9 +721,10 @@ footer a{color:#fff}
   }
   function layersFrame(phase){
     if(!lg)return;
-    var open=ease(band(phase,0,.38))*(1-ease(band(phase,.76,1)));
-    if(open===lastOpen)return;lastOpen=open;
-    stack.style.transform='translateX('+(lg.cx*(1-open)).toFixed(1)+'px) scale('+(1+(lg.phone?.6:.12)*(1-open)).toFixed(4)+')';
+    // opens over the first third, holds (with a slow breathing zoom so it never looks frozen), then closes
+    var open=ease(band(phase,0,.34))*(1-ease(band(phase,.74,1))),drift=Math.sin(band(phase,.34,.74)*Math.PI);
+    var key=open+drift*1e-3;if(key===lastOpen)return;lastOpen=key;
+    stack.style.transform='translateX('+(lg.cx*(1-open)).toFixed(1)+'px) scale('+((1+(lg.phone?.6:.12)*(1-open))*(1+.035*drift)).toFixed(4)+')';
     for(var i=0;i<6;i++){
       var y=SHIFT[i]*lg.k*(1-open)+(2.5-i)*lg.g*open,r=5-i,s=band(open,.35+r*.08,.55+r*.08);
       pieces[i].style.transform='translateY('+y.toFixed(1)+'px)';
@@ -504,45 +733,115 @@ footer a{color:#fff}
     }
   }
 
-  /* ---------- process ---------- */
-  var P=$('#process'),pStage=$('.stage',P),slides=$$('.pslide',P),bars=$$('.pbar i',P),lastSlide=-1;
+  /* ---------- stacks: services, roof types and process ----------
+     Every picture's opacity comes straight from the scroll position: each chapter holds for most of its length and
+     cross-fades only near its edges, so a fast scroll still passes through every picture. No timers, no snap points. */
+  var FW=.22; // cross-fade window, as a share of one chapter
+  function Stack(el){
+    var mode=el.getAttribute('data-mode'),st=$('.sstage',el),head=$('.shead',el),frs=$$('.fr',el),n=frs.length;
+    var imgs=frs.map(function(f){return $('img',f)}),caps=frs.map(function(f){return $('.fc',f)}),phs=frs.map(function(f){return $('.ph',f)});
+    var rail=$('.rail',el),ticks=rail?$$('i',rail):[],num=rail?$('b',rail):null,chips=$$('.chip',el);
+    var last=-1,on=-1,started=false;
+    function start(){if(started)return;started=true;imgs.forEach(function(m){m.loading='eager';decodeOne(m)})}
+    function mark(k){
+      if(k===on)return;on=k;
+      if(num)num.textContent=String(k+1);
+      ticks.forEach(function(t,j){t.classList.toggle('on',j<=k)});
+      chips.forEach(function(c,j){c.setAttribute('aria-current',j===k?'true':'false')});
+    }
+    function reset(){
+      frs.concat(imgs,caps,phs).forEach(function(x){if(x)x.removeAttribute('style')});last=-1;on=-1;mark(0);
+      // phones: the picture band fills exactly the space between the heading and the tallest caption
+      if(still||mode==='fade'||st.clientWidth>=900)return;
+      var H=st.clientHeight,top=head.offsetTop+head.offsetHeight+10,low=0;
+      caps.forEach(function(c){low=Math.max(low,H-c.offsetTop)});
+      var bottom=Math.max(0,Math.min(H-top-90,low+10));
+      phs.forEach(function(p){p.style.top=top+'px';p.style.bottom=bottom+'px'});
+    }
+    function rise(x,i){return i===0?1:ease(band(x,i-FW/2,i+FW/2))}
+    function paint(p){
+      if(p===last)return;last=p;
+      var x=p*n,zoom=1+.07*(x/n),i,r,nx,v;
+      for(i=0;i<n;i++){
+        r=rise(x,i);nx=i<n-1?rise(x,i+1):0;
+        // a picture fully covered by the next one drops to zero, so only two ever overlap
+        v=mode==='depth'?r*(1-nx):(nx>=1?0:r);
+        frs[i].style.opacity=v.toFixed(3);
+        if(mode==='depth'){
+          // the incoming sample rises from behind; the outgoing one flies past the viewer, to the right, and fades
+          phs[i].style.transform='translate('+(nx*16).toFixed(2)+'%,'+((1-r)*6).toFixed(2)+'%) scale('+((.55+.45*r)*(1+.5*nx)).toFixed(4)+')';
+          frs[i].style.zIndex=nx>0?'3':'2';
+        }else if(mode==='morph'){
+          imgs[i].style.transform='scale('+zoom.toFixed(4)+')'; // one slow camera push shared by every picture, so the model changes in place
+        }else{
+          imgs[i].style.transform='scale('+(1.07-.07*band(x,i-FW/2,i+1+FW/2)).toFixed(4)+')';
+        }
+        caps[i].style.opacity=(r*(1-nx)).toFixed(3);
+        caps[i].style.transform='translateY('+((1-r)*26-nx*26).toFixed(1)+'px)';
+      }
+      mark(clamp(Math.floor(x),0,n-1));
+    }
+    chips.forEach(function(c,k){
+      c.addEventListener('click',function(){
+        if(still){frs[k].scrollIntoView({block:'center'});return}
+        var top=el.getBoundingClientRect().top+window.scrollY,s=el.offsetHeight-st.offsetHeight;
+        window.scrollTo({top:Math.round(top-hh+s*(k+.5)/n),behavior:'smooth'});
+      });
+    });
+    return {el:el,stage:st,start:start,reset:reset,paint:paint};
+  }
+  var stacks=$$('.stackx').map(Stack);
 
-  /* ---------- the result ---------- */
-  var R=$('#rain'),rStage=$('.stage',R),rImg=$('.photo',R),rVid=$('.film',R),rCan=$('.frames',R);
-  // Desktop seeks the <video>; phones decode the clip's frames ahead (film.js), because seeking a video stutters there.
-  var RD=4.5,rFP=null,rCur=0,rGoal=0,rLast=0,rRaf=0,rStarted=false,rReady=false;
-  function rainVideo(url){
-    R.classList.add('byvideo');rVid.preload='auto';
-    rVid.addEventListener('loadeddata',function(){rReady=true;R.classList.add('filmed');rainKick()},{once:true});
-    rVid.addEventListener('seeked',rainKick);
-    // A blob is always seekable; some hosts serve the file without byte ranges and scrubbing then stalls on frame one.
-    fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()})
-      .then(function(b){rVid.src=URL.createObjectURL(b)},function(){rVid.src=url})
-      .then(function(){rVid.load()});
-  }
-  function rainStart(){
-    if(rStarted||still)return;rStarted=true;
-    var url=rVid.getAttribute('data-src');
-    var phone=window.matchMedia('(pointer:coarse)').matches||Math.min(window.innerWidth,window.innerHeight)<700;
-    if(phone&&('VideoDecoder' in window)&&window.PPFilm){
-      R.classList.add('byframes');
-      rFP=window.PPFilm.frames(url,rCan,rainKick,function(){rFP=null;R.classList.remove('byframes','filmed');rainVideo(url)});
-    }else rainVideo(url);
-  }
-  function rainKick(){if(!rRaf)rRaf=requestAnimationFrame(rainFrame)}
-  function rainFrame(now){
-    rRaf=0;if(still)return;var dt=clamp(now-rLast||16,1,60),more=false;rLast=now;
-    rCur+=(rGoal-rCur)*(1-Math.pow(.0009,dt/1000));if(Math.abs(rGoal-rCur)<.01)rCur=rGoal;else more=true;
-    if(rFP){if(!rFP.want(rCur,dt))more=true;if(rFP.on>=0&&!rReady){rReady=true;R.classList.add('filmed')}}
-    else if(rReady){var to=Math.min(rCur,RD-.04);if(!rVid.seeking&&Math.abs(to-rVid.currentTime)>.02)rVid.currentTime=to;if(rVid.seeking||Math.abs(to-rVid.currentTime)>.02)more=true}
-    if(more)rainKick();
+  /* ---------- commercial: the building grows forward as the section arrives ---------- */
+  var C=$('#commercial'),cImg=$('.comimg img',C),lastC=-1;
+  function comFrame(t){
+    if(Math.abs(t-lastC)<.0005)return;lastC=t;var e=ease(t);
+    cImg.style.transform='translateY('+((1-e)*70).toFixed(1)+'px) scale('+(.7+.3*e).toFixed(4)+')';cImg.style.opacity=(.25+.75*e).toFixed(3);
   }
 
-  /* ---------- assurance bar, figures, pano ---------- */
+  /* ---------- gallery: three depths, a lightbox for each tile ---------- */
+  var gal=$('#gallery'),wall=$('.wall',gal),tiles=$$('.tile',gal),tz=tiles.map(function(t){return +t.getAttribute('data-z')});
+  var box=$('#lightbox'),bImg=$('img',box),bCap=$('p',box),opener=null,lastG=-2;
+  function closeBox(){if(typeof box.close==='function')box.close();else{box.removeAttribute('open');if(opener)opener.focus({preventScroll:true})}}
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(){
+      var m=$('img',t);opener=t;bImg.src=m.currentSrc||m.src;bImg.alt=m.alt;bCap.textContent=m.alt;
+      if(typeof box.showModal==='function')box.showModal();else box.setAttribute('open','');
+    });
+  });
+  $('.close',box).addEventListener('click',closeBox);
+  box.addEventListener('click',function(e){if(e.target===box)closeBox()});
+  box.addEventListener('close',function(){if(opener)opener.focus({preventScroll:true})});
+  function galFrame(t){
+    if(Math.abs(t-lastG)<.0005)return;lastG=t;
+    wall.style.transform='rotateX('+(9*(1-ease(band(t,0,.45)))).toFixed(2)+'deg)';
+    for(var i=0;i<tiles.length;i++)tiles[i].style.setProperty('--ty',((tz[i]-1)*(t-.5)*-150).toFixed(1)+'px');
+  }
+
+  /* ---------- service areas: the map tilts flat, the route draws, the pins drop ---------- */
+  var A=$('#areas'),aStage=$('.astage',A),mapSvg=$('.map svg',A),route=$('.route',A),pinsA=$$('.pin',A),cities=$$('.citylist li',A),rLen=600,lastA=-1;
+  function areasLayout(){
+    [mapSvg,route].concat(pinsA).forEach(function(x){x.removeAttribute('style')});lastA=-1;
+    cities.forEach(function(c){c.classList.toggle('on',still)});
+    if(still)return;
+    rLen=route.getTotalLength?Math.ceil(route.getTotalLength()):600;route.style.strokeDasharray=String(rLen);
+  }
+  function areasFrame(p){
+    if(p===lastA)return;lastA=p;
+    mapSvg.style.transform='rotateX('+(46-30*ease(band(p,0,.55))).toFixed(2)+'deg)';
+    route.style.strokeDashoffset=(rLen*(1-ease(band(p,.25,.75)))).toFixed(1);
+    pinsA.forEach(function(g,k){
+      var d=ease(band(p,.12+k*.17,.3+k*.17));
+      g.style.transform='translateY('+((1-d)*-46).toFixed(1)+'px)';g.style.opacity=d.toFixed(3);
+      cities[k].classList.toggle('on',d>.6);
+    });
+  }
+
+  /* ---------- assurance band, fade-ins ---------- */
   var bar=$('#assurance'),items=$$('li',bar),qw=$('#quote'),area=$('.area',qw),leadForm=$('#lead'),qPinned=false;
   var rv=$$('.rv'),io=null;
   if('IntersectionObserver' in window){
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
     rv.forEach(function(f){io.observe(f)});
   }else rv.forEach(function(f){f.classList.add('in')});
 
@@ -597,65 +896,57 @@ footer a{color:#fff}
     qDepth.layout();
   }
 
-  /* ---------- scroll stops at every picture ---------- */
+  /* ---------- one scroll loop: read everything, then write ---------- */
+  var lastY=-1,dirty=true,ticking=false,solid=null;
   function span(sec,stage){return Math.max(1,sec.offsetHeight-stage.offsetHeight)}
-  function snaps(){
-    $$('.snap').forEach(function(s){s.parentNode.removeChild(s)});
-    if(still)return;
-    function add(sec,px){var d=document.createElement('div');d.className='snap';d.style.top=Math.round(px)+'px';sec.appendChild(d)}
-    add(hero,span(hero,hStage)+hh);
-    var ls=span(L,lStage);add(L,0);add(L,ls*.56);
-    var ps=span(P,pStage);slides.forEach(function(_,j){add(P,ps*(j+.5)/slides.length)});
-    add(R,span(R,rStage));
-    scenes.forEach(function(d){add(d.el,span(d.el,d.stage))});
-    if(qPinned)add(qw,span(qw,area));
-  }
-
-  var lastY=-1,dirty=true,ticking=false;
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   function pin(sec,stage,top){return clamp((top-sec.getBoundingClientRect().top)/span(sec,stage),0,1)}
   function frame(){
     ticking=false;
-    if(still)return;
+    var vh=window.innerHeight,s=hero.getBoundingClientRect().bottom<hh+vh*.2;
+    if(still){if(s!==solid){solid=s;header.classList.toggle('solid',s)}return}
     if(window.visualViewport&&visualViewport.scale>1.01)return;
     var y=window.scrollY;if(y===lastY&&!dirty)return;lastY=y;dirty=false;
-    var vh=window.innerHeight;
     // read
-    var hq=pin(hero,hStage,0),lq=pin(L,lStage,hh),pq=pin(P,pStage,hh),rr=R.getBoundingClientRect();
+    var hq=pin(hero,hStage,0),lq=pin(L,lStage,hh),aq=pin(A,aStage,hh);
     var br=bar.getBoundingClientRect(),qr=qw.getBoundingClientRect(),qs=qPinned?span(qw,area):0;
+    var gr=gal.getBoundingClientRect(),cr=C.getBoundingClientRect();
     var sq=scenes.map(function(d){return {top:d.el.getBoundingClientRect().top,p:pin(d.el,d.stage,hh)}});
+    var kq=stacks.map(function(k){return {top:k.el.getBoundingClientRect().top,p:pin(k.el,k.stage,hh)}});
     // write
+    if(s!==solid){solid=s;header.classList.toggle('solid',s)}
     var hp=ease(hq);paintHero(hp);
     copy.style.transform='translateY('+(-hp*22).toFixed(2)+'vh)';copy.style.opacity=String(1-band(hp,.12,.5));
     cue.style.opacity=String(1-band(hq,0,.06));shade.style.opacity=String(1-band(hp,.2,.6)*.65);
-    layersFrame(lq);
-    var j=Math.min(slides.length-1,Math.floor(pq*slides.length));
-    if(j!==lastSlide){lastSlide=j;slides.forEach(function(s,i){s.classList.toggle('on',i===j)});bars.forEach(function(b,i){b.classList.toggle('on',i<=j)})}
-    if(!rStarted&&rr.top<vh*2.5)rainStart();
-    rGoal=pin(R,rStage,hh)*(RD-.04);if(rStarted)rainKick();
-    var lit=Math.round(clamp((vh*.95-br.top)/(vh*.45),0,1)*items.length);
-    items.forEach(function(li,i){li.classList.toggle('on',i<lit)});
     scenes.forEach(function(d,i){
       if(sq[i].top<vh*2.5)d.start();
       var p=ease(sq[i].p);d.paint(p);d.cap.style.transform='translateY('+((1-p)*5).toFixed(2)+'vh)';
     });
+    stacks.forEach(function(k,i){if(kq[i].top<vh*2.5)k.start();k.paint(kq[i].p)});
+    layersFrame(lq);
+    if(cr.top<vh&&cr.bottom>0)comFrame(clamp((vh-cr.top)/(vh*.85),0,1));
+    if(gr.top<vh&&gr.bottom>0)galFrame(clamp((vh-gr.top)/(vh+gr.height),0,1));
+    areasFrame(aq);
+    var lit=Math.round(clamp((vh*.95-br.top)/(vh*.45),0,1)*items.length);
+    items.forEach(function(li,i){li.classList.toggle('on',i<lit)});
     if(qr.top<vh*2.5)qDepth.start();
     qDepth.paint(ease(clamp((vh-qr.top)/Math.max(1,vh-hh+qs),0,1)));
   }
 
   function layout(){
     hh=header.offsetHeight;html.style.setProperty('--h',hh+'px');
-    heroLayout();layersLayout();scenes.forEach(function(d){d.layout()});quoteLayout();snaps();
-    lastSlide=-1;dirty=true;req();
+    heroLayout();layersLayout();scenes.forEach(function(d){d.layout()});quoteLayout();areasLayout();
+    stacks.forEach(function(k){k.reset()});lastG=-2;lastC=-1;
+    dirty=true;req();
   }
   function apply(){
     still=mq.matches;
     html.classList.toggle('motion',!still);
     if(still){
       hero.classList.remove('composing','canvas');
-      [copy,cue,shade,rImg].concat(scenes.map(function(d){return d.cap})).forEach(function(el){el.style.transform='';el.style.opacity=''});
+      [copy,cue,shade,wall,cImg].concat(scenes.map(function(d){return d.cap})).forEach(function(el){el.style.transform='';el.style.opacity=''});
       pImgs.forEach(function(img){img.style.transform=''});
-      slides.forEach(function(s){s.classList.remove('on')});
+      tiles.forEach(function(t){t.style.removeProperty('--ty')});
       items.forEach(function(li){li.classList.add('on')});
       rv.forEach(function(f){f.classList.add('in')});
     }else if(!decoded)hero.classList.add('composing');
