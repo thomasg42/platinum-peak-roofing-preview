@@ -125,21 +125,30 @@ html.motion .fr:not(:first-of-type) .fc{opacity:0}
 .rail{align-items:center;gap:6px;margin-top:16px;font:700 13px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .rail .rn{margin-right:10px;white-space:nowrap}.rail i{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.rail i.on{background:var(--blush)}
 html.motion .rail{display:flex}
-html.motion .stackx .shead h2{font-size:clamp(28px,3.4vw,46px)}
+html.motion .stackx .shead h2{font-size:clamp(28px,3.4vw,46px);text-wrap:balance}
 .chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .chip:hover{border-color:var(--rose)}
 .chip[aria-current="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
 html.motion .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;pointer-events:auto}
 
-/* services: one house model, five conditions, same camera; the pictures cross-fade so the model seems to change in place */
-#services{--ch:120vh;background:radial-gradient(ellipse at 66% 52%,#2c2421 0%,#1a1513 60%,#120e0d 100%)}
-/* studio pictures: the outer edge of each picture feathers into the page, so no box edge shows */
-.ph.obj,.ph.cut{overflow:visible}
-html:not(.motion) .ph.obj img,html:not(.motion) .ph.cut img{max-width:900px;margin:0 auto}
-html.motion .ph.obj img,html.motion .ph.cut img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;will-change:transform}
-html.motion #services .shead{left:6vw;top:7vh;width:min(34vw,440px)}
-html.motion #services .ph{left:38vw;right:2vw;top:3vh;bottom:3vh}
-html.motion #services .fc{left:6vw;width:min(34vw,440px);bottom:8vh}
+/* services: one photographed home, five conditions, the same drone camera; the photos cross-fade so the house changes in place */
+#services{--ch:120vh;background:#0d0a09}
+/* studio cut-outs (roof types): the outer edge feathers into the page, so no box edge shows */
+.ph.cut{overflow:visible}
+html:not(.motion) .ph.cut img{max-width:900px;margin:0 auto}
+html.motion .ph.cut img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;will-change:transform}
+/* full-bleed photo stacks (services, service areas): the photo covers the stage, shaded only behind the words */
+html.motion #services .ph,html.motion #areas .ph{inset:0}
+html.motion #services .ph img,html.motion #areas .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+html.motion #services .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,6,6,.74) 0%,rgba(9,6,6,.34) 20%,rgba(9,6,6,0) 34%),radial-gradient(75% 62% at 100% 100%,rgba(9,6,6,.88) 0%,rgba(9,6,6,.5) 48%,rgba(9,6,6,0) 100%)}
+html.motion #services .shead{left:6vw;top:4.5vh;width:min(72vw,1060px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+html.motion #services .shead h2,html.motion #areas .shead h2{max-width:none}
+html.motion #services .shead .lead{color:#efe5df}
+html.motion #services .fc{left:auto;right:5vw;width:min(40vw,560px);bottom:6vh;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+html.motion #services .fc p{color:#f1e7e2}
+/* concept label for the generated photos */
+.cnote{max-width:1180px;margin:0 auto;padding:0 6vw 3vh;font-size:12.5px;color:var(--mute)}
+html.motion .cnote{position:absolute;z-index:6;left:6vw;bottom:1.6vh;margin:0;padding:0;font-size:12px;color:rgba(255,255,255,.74);text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
 
 /* roof types: six clean samples; each comes forward in depth, then flies past as the next arrives */
 #types{--ch:105vh;background:radial-gradient(ellipse at 64% 50%,#2a211e 0%,#171210 62%,#100c0b 100%)}
@@ -157,13 +166,33 @@ html.motion #process .shead h2{font-size:clamp(24px,3vw,38px);margin:4px 0 0;max
 html.motion #process .fc{left:6vw;right:6vw;bottom:7vh;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.5)}
 html.motion #process .fc p{color:#f1e7e2}
 
-/* commercial */
-.commercial{background:linear-gradient(180deg,#120e0d,#1a1412);overflow:hidden}
-.commercial .wrap{display:grid;grid-template-columns:minmax(260px,.85fr) 1.3fr;gap:5vw;align-items:center}
-.comimg img{width:100%;height:auto}
-html.motion .comimg img{will-change:transform,opacity}
+/* commercial: one photographed building; a line sweeps across the roof as you scroll, the worn membrane ahead of it, the new one behind it */
+.commercial{background:#0d0a09}
+.cstage{position:relative;display:flex;flex-direction:column;max-width:1280px;margin:0 auto;padding:12vh 6vw 6vh}
+.ccopy{order:-1;max-width:640px;margin-bottom:4vh}
+.cpics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cpic{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#000}
+.cpic img{width:100%;height:auto}
+.ctag{position:absolute;top:14px;padding:6px 14px;border-radius:999px;background:rgba(12,8,8,.74);border:1px solid rgba(254,204,203,.3);color:#fff;font:700 12.5px/1.2 Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.before .ctag{right:14px}.after .ctag{left:14px;background:var(--maroon);border-color:rgba(254,204,203,.45)}
+.cline,.cshade{display:none}
+.commercial .cnote{padding:2vh 0 0}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
 .pills li{padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700}
+html.motion .commercial{height:230vh}
+html.motion .cstage{position:sticky;top:var(--h);display:block;height:calc(100vh - var(--h));height:calc(100svh - var(--h));max-width:none;margin:0;padding:0;overflow:hidden}
+html.motion .cpics{position:absolute;inset:0;display:block;overflow:hidden}
+html.motion .cpic{position:absolute;inset:0;border-radius:0}
+html.motion .cpic img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;will-change:transform}
+html.motion .cpic.after{clip-path:inset(0 100% 0 0)}
+html.motion .ctag{top:5vh}
+html.motion .before .ctag{right:6vw}html.motion .after .ctag{left:6vw}
+html.motion .cline{display:block;position:absolute;top:0;bottom:0;left:0;width:0;z-index:2;opacity:0;pointer-events:none}
+html.motion .cline::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:linear-gradient(180deg,rgba(254,204,203,0),#fecccb 16%,#fff 50%,#fecccb 84%,rgba(254,204,203,0));box-shadow:0 0 22px 3px rgba(254,204,203,.55)}
+html.motion .cshade{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(72% 74% at 0% 100%,rgba(9,6,6,.9) 0%,rgba(9,6,6,.55) 46%,rgba(9,6,6,0) 100%)}
+html.motion .ccopy{position:absolute;z-index:3;left:6vw;bottom:6.5vh;width:min(42vw,560px);margin:0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+html.motion .ccopy h2{font-size:clamp(30px,3.6vw,50px);margin:8px 0 10px}
+html.motion .ccopy .lead{color:#f1e7e2}
 
 /* signature: one roof comes apart into its six layers, then goes back together */
 .layers{background:radial-gradient(ellipse at 64% 55%,#3b2b26 0%,#211715 55%,#120e0d 100%)}
@@ -206,37 +235,54 @@ html.motion .wall{will-change:transform}
 #lightbox p{padding:12px 18px 16px;font-size:15px;color:var(--mute)}
 #lightbox .close{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 
-/* service areas: Montana tilts flat as the three pins drop */
-.areas{background:radial-gradient(ellipse at 58% 62%,#2a1f1c 0%,#151110 66%)}
-.areas .astage{position:relative;min-height:calc(100svh - var(--h));display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;align-items:center;gap:4vw;padding:8vh 6vw;overflow:hidden}
-html.motion .areas{height:175vh}
-html.motion .areas .astage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));min-height:0}
-.map{perspective:1100px}
-.map svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 62%}
-html.motion .map svg{will-change:transform}
-.mt{fill:#2e2120;stroke:var(--rose);stroke-width:2.4;stroke-linejoin:round}
+/* service areas: fly from Billings to Bozeman to Butte; a cloud bank covers each hop and a small map tracks the trip */
+#areas{--ch:115vh;background:#0b0a0a}
+html.motion #areas .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,6,.66) 0%,rgba(8,6,6,.2) 22%,rgba(8,6,6,0) 36%,rgba(8,6,6,0) 54%,rgba(8,6,6,.84) 100%)}
+html.motion #areas .shead{left:6vw;top:4.5vh;width:min(56vw,760px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+html.motion #areas .shead h2{font-size:clamp(26px,2.8vw,40px);margin:6px 0 4px}
+html.motion #areas .shead .lead{color:#efe5df}
+html.motion #areas .fc{left:6vw;width:min(50vw,640px);bottom:7vh;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#areas .fc h3{font-size:clamp(48px,7vw,104px);margin:2px 0 4px}
+html.motion #areas .fc p{color:#f1e7e2}
+.cloud{display:none}
+html.motion .cloud{display:block;position:absolute;inset:0;z-index:3;width:100%;height:100%;max-width:none;object-fit:cover;mix-blend-mode:screen;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.minimap{max-width:460px;margin:0 auto 4vh;padding:0 6vw}
+.minimap svg{display:block;width:100%;height:auto;overflow:visible}
+html.motion .minimap{position:absolute;z-index:6;right:4vw;bottom:6vh;width:clamp(240px,21vw,330px);max-width:none;margin:0;padding:12px 14px 8px;border-radius:16px;background:rgba(14,9,9,.68);border:1px solid rgba(254,204,203,.22);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.mt{fill:#3d2927;stroke:#dcaead;stroke-width:4;stroke-linejoin:round}
 .mt-side{fill:#4a1719}
-.route{fill:none;stroke:var(--blush);stroke-width:3.5;stroke-linecap:round}
-.pin circle{fill:var(--maroon);stroke:#fff;stroke-width:3}
-.pin text{fill:#fff;font:700 24px Lato,system-ui,sans-serif;paint-order:stroke;stroke:#120e0d;stroke-width:5px}
-.citylist{list-style:none;display:grid;gap:12px;margin-top:22px}
-.citylist li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);transition:background .4s,border-color .4s}
-.citylist li.on{background:rgba(130,52,51,.28);border-color:rgba(254,204,203,.4)}
-.citylist b{display:block;font:700 22px Arsenal,Georgia,serif;color:#fff}
-.citylist small{color:var(--mute);font-size:14px}
+.route{fill:none;stroke:var(--blush);stroke-width:7;stroke-linecap:round}
+.pin circle{fill:var(--maroon);stroke:#fff;stroke-width:5}
+.pin text{fill:#fff;font:700 54px Lato,system-ui,sans-serif;paint-order:stroke;stroke:#120e0d;stroke-width:10px}
+.me circle:first-child{fill:rgba(254,204,203,.32)}
+.me circle:last-child{fill:#fff;stroke:var(--maroon);stroke-width:5}
+html:not(.motion) .me{display:none}
 
-/* promise: a full maroon band that lights up item by item */
-.promise{background:radial-gradient(ellipse at 28% 0%,#a5463f 0%,#823433 36%,#43151a 100%);color:#fff;overflow:hidden}
-.promise .wrap{padding:11vh 6vw 3vh;text-align:center}
-.promise h2{font-size:clamp(40px,6vw,78px);margin:10px auto 8px;max-width:none}
-.assurance{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1180px;margin:0 auto;padding:3vh 6vw 4vh}
-.assurance li{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(254,204,203,.24);text-align:left;transition:opacity .5s,transform .5s,background .5s}
-.assurance li::before{content:"";flex:none;width:14px;height:14px;margin-top:8px;background:var(--blush);transform:rotate(45deg);box-shadow:0 0 0 5px rgba(254,204,203,.18)}
-.assurance b{display:block;font:700 clamp(21px,2vw,26px)/1.15 Arsenal,Georgia,serif}
-.assurance small{display:block;margin-top:4px;font-size:15px;color:#f6dcdc}
-html.motion .assurance li{opacity:.2;transform:translateY(14px)}
-html.motion .assurance li.on{opacity:1;transform:none;background:rgba(0,0,0,.26)}
-.promise .quote{text-align:center;font-size:13px;color:#f1c9c8;padding:0 6vw 9vh}
+/* promise: their six promises over a Montana home at dusk; on desktop the band holds still while the promises rise one by one */
+.promise{background:radial-gradient(ellipse at 28% 0%,#a5463f 0%,#823433 36%,#43151a 100%);color:#fff}
+.pstage{position:relative;isolation:isolate;overflow:hidden;padding-bottom:calc(34vh + 44px)}
+.pbg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 72%;transform-origin:50% 74%}
+.pstage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(54,14,19,.8) 0%,rgba(54,14,19,.52) 36%,rgba(40,10,14,.14) 60%,rgba(20,6,8,.5) 100%)}
+.promise .wrap{padding:10vh 6vw 2vh;text-align:center}
+.promise h2{font-size:clamp(40px,5.6vw,76px);margin:10px auto 6px;max-width:none;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.assurance{counter-reset:pr;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1180px;margin:0 auto;padding:2vh 6vw}
+.assurance li{counter-increment:pr;position:relative;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;background:linear-gradient(160deg,rgba(36,12,16,.84),rgba(18,7,9,.68));border:1px solid rgba(254,204,203,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 38px rgba(0,0,0,.32);text-align:left;transition:opacity .55s ease,transform .55s ease,border-color .55s ease}
+.assurance li::before{content:"";flex:none;width:12px;height:12px;margin-top:8px;background:var(--blush);transform:rotate(45deg);box-shadow:0 0 0 5px rgba(254,204,203,.16),0 0 18px rgba(254,204,203,.5)}
+.assurance li::after{content:"0" counter(pr);position:absolute;right:16px;top:12px;font:700 12px Lato,sans-serif;letter-spacing:.16em;color:rgba(254,204,203,.55)}
+.assurance b{display:block;padding-right:24px;font:700 clamp(20px,1.9vw,25px)/1.15 Arsenal,Georgia,serif}
+.assurance small{display:block;margin-top:4px;font-size:15px;color:#f3d9d8}
+html.motion .assurance li{opacity:0;transform:translateY(26px) scale(.97)}
+html.motion .assurance li.on{opacity:1;transform:none;border-color:rgba(254,204,203,.42)}
+.promise .quote{position:absolute;left:0;right:0;bottom:2.4vh;text-align:center;font-size:13px;color:#f6d6d5;padding:0 6vw;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+html.motion .pbg{will-change:transform}
+html.motion .promise.pinned{height:210vh}
+html.motion .promise.pinned .pstage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));padding:0}
+html.motion .promise.pinned .wrap{padding:6.5vh 6vw 1.5vh}
+html.motion .promise.pinned h2{font-size:clamp(40px,4.6vw,66px)}
+html.motion .promise.pinned .assurance{max-width:1320px;gap:12px;padding:1.5vh 6vw}
+html.motion .promise.pinned .assurance li{padding:15px 18px}
+html.motion .promise.pinned .assurance b{font-size:clamp(19px,1.45vw,22px)}
+html.motion .promise.pinned .assurance small{font-size:14px}
 
 /* FAQ */
 .faq{background:var(--bg)}
@@ -282,12 +328,14 @@ footer ul{list-style:none}footer li{margin:4px 0}
 .fine{max-width:1180px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8d817a}
 
 @media(max-width:899px){
-  #process{--ch:115vh}#services{--ch:112vh}#types{--ch:100vh}
+  #process{--ch:115vh}#services{--ch:112vh}#types{--ch:100vh}#areas{--ch:105vh}
   html.motion #services .shead,html.motion #types .shead{left:5vw;right:5vw;top:2.4vh;width:auto}
   html.motion .stackx .shead h2{font-size:clamp(22px,6.4vw,30px);margin:4px 0 0}
   html.motion #services .shead .lead,html.motion #types .shead .lead{display:none}
   html.motion #services .rail,html.motion #process .rail{margin-top:10px}
-  html.motion #services .ph{left:3vw;right:3vw;top:15vh;bottom:37vh}
+  html.motion #services .ph{left:3vw;right:3vw;top:15vh;bottom:37vh;border-radius:14px}
+  html.motion #services .ph::after{display:none}
+  html.motion #services .ph img{object-position:40% 50%}
   html.motion #services .fc{left:5vw;right:5vw;width:auto;bottom:4vh}
   html.motion #types .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -5vw 0;padding:0 5vw}
   html.motion #types .chips::-webkit-scrollbar{display:none}
@@ -295,13 +343,32 @@ footer ul{list-style:none}footer li{margin:4px 0}
   html.motion #types .fc{left:5vw;right:5vw;width:auto;bottom:4vh}
   .fc h3{font-size:clamp(24px,6.4vw,34px)}
   .fc p{font-size:15.5px;line-height:1.5}
-  .commercial .wrap{grid-template-columns:1fr}
+  .cpics{grid-template-columns:1fr}
+  html.motion .commercial{height:200vh}
+  html.motion .ccopy{left:5vw;right:5vw;top:2.4vh;bottom:auto;width:auto}
+  html.motion .ccopy h2{font-size:clamp(26px,7vw,36px);margin:4px 0 6px}
+  html.motion .ccopy .lead{font-size:15px;line-height:1.45}
+  html.motion .ccopy .pills{margin-top:10px}
+  html.motion .ccopy .pills li{padding:4px 11px;font-size:13px}
+  html.motion .cpics{left:3vw;right:3vw;bottom:4.4vh;border-radius:14px}
+  html.motion .cpic img{object-position:60% 50%}
+  html.motion .cshade{display:none}
+  html.motion .ctag{top:12px;padding:5px 11px;font-size:11px}
+  html.motion .before .ctag{right:12px}html.motion .after .ctag{left:12px}
+  html.motion .cnote{left:5vw;bottom:1vh;font-size:11px}
   .wall{grid-template-columns:1fr 1fr}
-  .areas .astage{grid-template-columns:1fr;align-content:center;gap:2vh;padding:4vh 6vw}
-  .areas h2{font-size:clamp(28px,8vw,40px)}
-  .areas .lead{font-size:15.5px}
-  .citylist{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-  .citylist li{padding:10px}.citylist b{font-size:17px}.citylist small{display:none}
+  html.motion #areas .shead{left:5vw;right:5vw;top:2.4vh;width:auto}
+  html.motion #areas .shead h2{font-size:clamp(22px,6.4vw,30px);margin:4px 0 0}
+  html.motion #areas .shead .lead{display:none}
+  html.motion #areas .rail{margin-top:10px}
+  html.motion #areas .fc{left:5vw;right:48vw;width:auto;bottom:4.6vh}
+  #areas .fc h3{font-size:clamp(30px,9.4vw,46px)}
+  html.motion #areas .fc p{font-size:14px;line-height:1.4}
+  html.motion .minimap{right:4vw;bottom:4.6vh;width:42vw;padding:8px 9px 5px;border-radius:12px}
+  html.motion .minimap .pin text{font-size:64px;stroke-width:11px}
+  .pstage{padding-bottom:0}
+  .pstage::after{display:none}
+  .pbg{position:relative;inset:auto;z-index:auto;display:block;height:auto;aspect-ratio:16/10;object-position:50% 80%;margin-top:-3vh;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 34%);mask-image:linear-gradient(180deg,transparent 0%,#000 34%)}
   .assurance{grid-template-columns:1fr 1fr}
   .fgrid{grid-template-columns:1fr 1fr}
   .area{grid-template-columns:1fr;padding:clamp(120px,30vw,220px) 5vw 60px;gap:26px}
@@ -404,28 +471,35 @@ footer ul{list-style:none}footer li{margin:4px 0}
       <p class="lead">Keep scrolling: the same home, five jobs.</p>
       <div class="rail" aria-hidden="true"><span class="rn">Service <b>1</b> of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <figure class="fr"><div class="ph obj"><img src="img/svc-1.webp" alt="Model of a Montana ranch home with storm-damaged and missing shingles, a broken branch on the roof and shingle debris in the yard" loading="lazy" decoding="async"></div>
+    <p class="cnote">Concept images for this preview.</p>
+    <figure class="fr"><div class="ph"><img src="img/svc-r7-1.webp" alt="Drone photo of a Montana ranch home after a storm: missing and torn shingles on the left half of the roof, a broken branch on the roof and shingle debris on the lawn, with rimrocks behind" loading="lazy" decoding="async"></div>
       <figcaption class="fc"><div class="n">Hail &amp; storm damage</div><h3>Dented by hail or opened up by wind.</h3><p>We fix the damage, and a thorough roof inspection with a report of our findings can help speed up your insurance claim.</p></figcaption></figure>
-    <figure class="fr"><div class="ph obj"><img src="img/svc-2.webp" alt="The same home with the damaged section covered by a blue tarp held flat by wooden boards" loading="lazy" decoding="async"></div>
+    <figure class="fr"><div class="ph"><img src="img/svc-r7-2.webp" alt="The same home with the damaged half of the roof covered by a bright blue tarp, its edges held down by wooden boards" loading="lazy" decoding="async"></div>
       <figcaption class="fc"><div class="n">Emergency roof repair</div><h3>Storm damage can't wait.</h3><p>Leaks, fallen trees and holes. We patch holes, secure water-damaged areas and fasten waterproof tarps, then plan the permanent fix. Call (406) 491-1406.</p></figcaption></figure>
-    <figure class="fr"><div class="ph obj"><img src="img/svc-3.webp" alt="The same home with the damaged area replaced by new matching shingles" loading="lazy" decoding="async"></div>
+    <figure class="fr"><div class="ph"><img src="img/svc-r7-3.webp" alt="The same home with the damaged shingles replaced by new matching shingles and the lawn cleaned up" loading="lazy" decoding="async"></div>
       <figcaption class="fc"><div class="n">Roof repair</div><h3>Fix the spot, not the whole roof.</h3><p>Leaks, missing or cracked shingles, wet spots, moss and weather damage. When a roof leaks, usually only the affected area needs repair.</p></figcaption></figure>
-    <figure class="fr"><div class="ph obj"><img src="img/svc-4.webp" alt="The same home mid-replacement: half the roof stripped to the plywood deck with new underlayment going down, half in new shingles" loading="lazy" decoding="async"></div>
+    <figure class="fr"><div class="ph"><img src="img/svc-r7-4.webp" alt="The same home partway through a replacement: the left side of the roof stripped to new decking with ice and water shield and gray underlayment, the right side in new shingles, a ladder at the eave" loading="lazy" decoding="async"></div>
       <figcaption class="fc"><div class="n">New roofs &amp; replacements</div><h3>When it's time, a whole new roof.</h3><p>New roof construction and full replacements. An asphalt shingle roof can be replaced in as little as a day or two; metal and other materials can take up to a week or more.</p></figcaption></figure>
-    <figure class="fr"><div class="ph obj"><img src="img/svc-5.webp" alt="The same home finished: a new shingle roof with white gutters and downspouts" loading="lazy" decoding="async"></div>
+    <figure class="fr"><div class="ph"><img src="img/svc-r7-5.webp" alt="The same home finished: a whole new charcoal shingle roof with ridge caps and new white gutters and downspouts" loading="lazy" decoding="async"></div>
       <figcaption class="fc"><div class="n">Maintenance &amp; gutters</div><h3>Then we keep it that way.</h3><p>Regularly scheduled or one-time maintenance adds years to a roof. We recommend gutter cleaning twice a year, in fall and spring, and we install new gutters, gutter guards, soffit and fascia.</p></figcaption></figure>
   </div>
 </section>
 
 <section class="commercial" id="commercial" aria-labelledby="com-h">
-  <div class="wrap">
-    <div class="rv">
+  <div class="cstage">
+    <div class="cpics">
+      <figure class="cpic before"><img src="img/com-old.webp" alt="A one-story commercial building with an old flat membrane roof: grime streaks, patched repairs, worn seams and ponding water near the drains" loading="lazy" decoding="async"><figcaption class="ctag">Before</figcaption></figure>
+      <figure class="cpic after"><img src="img/com-new.webp" alt="The same building with a new bright white membrane roof, clean seams, roof drains and rooftop units" loading="lazy" decoding="async"><figcaption class="ctag">After</figcaption></figure>
+      <div class="cline" aria-hidden="true"></div>
+    </div>
+    <div class="cshade" aria-hidden="true"></div>
+    <div class="ccopy rv">
       <div class="eyebrow">Commercial roofing</div>
       <h2 id="com-h">Roofing for Montana businesses.</h2>
       <p class="lead">Full-service commercial roofing: fast repairs, quality roof construction and ongoing maintenance, with flexible scheduling and transparent quotes.</p>
       <ul class="pills" aria-label="Commercial roof types"><li>Shingle</li><li>Flat</li><li>EPDM</li><li>Metal</li><li>And more</li></ul>
     </div>
-    <div class="comimg"><img src="img/com-1.webp" alt="Model of a one-story brick commercial building with a flat white membrane roof, parapet walls, a rooftop unit and roof drains" loading="lazy" decoding="async"></div>
+    <p class="cnote">Concept images for this preview.</p>
   </div>
 </section>
 
@@ -516,41 +590,54 @@ footer ul{list-style:none}footer li{margin:4px 0}
   </div>
 </section>
 
-<section class="areas" id="areas" aria-labelledby="area-h">
-  <div class="astage">
-    <div>
+<section class="stackx" id="areas" data-mode="fly" style="--n:3" aria-labelledby="area-h">
+  <div class="sstage">
+    <div class="shead">
       <div class="eyebrow">Service areas</div>
       <h2 id="area-h">Billings, Bozeman and Butte.</h2>
       <p class="lead">Every service on this page, in all three cities.</p>
-      <ul class="citylist"><li><b>Billings</b><small>Home base</small></li><li><b>Bozeman</b><small>Every service</small></li><li><b>Butte</b><small>Every service</small></li></ul>
+      <div class="rail" aria-hidden="true"><span class="rn">City <b>1</b> of 3</span><i class="on"></i><i></i><i></i></div>
     </div>
-    <div class="map">
-      <svg viewBox="-20 -30 860 520" role="img" aria-label="Map of Montana with Billings, Bozeman and Butte marked">
+    <p class="cnote">Concept images for this preview.</p>
+    <div class="minimap">
+      <svg viewBox="-20 -30 860 520" role="img" aria-label="Map of Montana with Billings, Bozeman and Butte marked and the route between them">
         <path class="mt-side" d="M0,14 L819,14 L819,414 L341,414 L341,466 L317,441 L290,463 L249,469 L219,478 L191,434 L174,407 L153,354 L143,344 L119,367 L102,358 L112,314 L106,249 L89,244 L51,188 L21,169 L22,144 L0,116 Z"/>
         <path class="mt" d="M0,0 L819,0 L819,400 L341,400 L341,452 L317,427 L290,449 L249,455 L219,464 L191,420 L174,393 L153,340 L143,330 L119,353 L102,344 L112,300 L106,235 L89,230 L51,174 L21,155 L22,130 L0,102 Z"/>
-        <path class="route" d="M515,322 C460,330 400,334 342,332 C310,330 280,330 240,300"/>
-        <g class="pin"><circle cx="515" cy="322" r="11"/><text x="533" y="314">Billings</text></g>
-        <g class="pin"><circle cx="342" cy="332" r="11"/><text x="330" y="372" text-anchor="middle">Bozeman</text></g>
-        <g class="pin"><circle cx="240" cy="300" r="11"/><text x="226" y="290" text-anchor="end">Butte</text></g>
+        <path class="route" d="M515,322 C460,330 400,334 342,332"/>
+        <path class="route" d="M342,332 C310,330 280,330 240,300"/>
+        <g class="pin"><circle cx="515" cy="322" r="20"/><text x="541" y="310">Billings</text></g>
+        <g class="pin"><circle cx="342" cy="332" r="20"/><text x="342" y="400" text-anchor="middle">Bozeman</text></g>
+        <g class="pin"><circle cx="240" cy="300" r="20"/><text x="216" y="286" text-anchor="end">Butte</text></g>
+        <g class="me" transform="translate(515 322)"><circle r="32"/><circle r="12"/></g>
       </svg>
     </div>
+    <figure class="fr"><div class="ph"><img src="img/area-1.webp" alt="Aerial view of Billings at golden hour, with the rimrocks above the city and the Yellowstone River on the left" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Home base</div><h3>Billings</h3><p>Under the rimrocks, along the Yellowstone.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/area-2.webp" alt="Aerial view of Bozeman at golden hour, with the Bridger Range behind the town" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Service area</div><h3>Bozeman</h3><p>The Gallatin Valley, below the Bridger Range.</p></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/area-3.webp" alt="Aerial view of Uptown Butte at golden hour: brick blocks, mine headframes and the mountains behind" loading="lazy" decoding="async"></div>
+      <figcaption class="fc"><div class="n">Service area</div><h3>Butte</h3><p>Uptown's brick blocks and mine headframes.</p></figcaption></figure>
+    <img class="cloud" src="img/area-clouds.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
 </section>
 
 <section class="promise" aria-labelledby="promise-h">
-  <div class="wrap rv">
-    <div class="eyebrow">Our promise</div>
-    <h2 id="promise-h">What you can count on.</h2>
+  <div class="pstage">
+    <div class="wrap rv">
+      <div class="eyebrow">Our promise</div>
+      <h2 id="promise-h">What you can count on.</h2>
+    </div>
+    <ul class="assurance" id="assurance">
+      <li><span><b>No-obligation consultation</b><small>Inspections and estimates, no obligation.</small></span></li>
+      <li><span><b>On time</b><small>We stick to our deadlines.</small></span></li>
+      <li><span><b>Trained crews</b><small>Trained and qualified crew members.</small></span></li>
+      <li><span><b>Fast turnarounds</b><small>Fast repairs and quick installs.</small></span></li>
+      <li><span><b>Extended warranties</b><small>Ask about the terms for your roof.</small></span></li>
+      <li><span><b>Satisfaction guarantee</b><small>A complete customer satisfaction guarantee.</small></span></li>
+    </ul>
+    <img class="pbg" src="img/promise.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <p class="quote">Promises as stated on platinumpeakroofing.com.</p>
   </div>
-  <ul class="assurance" id="assurance">
-    <li><span><b>No-obligation consultation</b><small>Inspections and estimates, no obligation.</small></span></li>
-    <li><span><b>On time</b><small>We stick to our deadlines.</small></span></li>
-    <li><span><b>Trained crews</b><small>Trained and qualified crew members.</small></span></li>
-    <li><span><b>Fast turnarounds</b><small>Fast repairs and quick installs.</small></span></li>
-    <li><span><b>Extended warranties</b><small>Ask about the terms for your roof.</small></span></li>
-    <li><span><b>Satisfaction guarantee</b><small>A complete customer satisfaction guarantee.</small></span></li>
-  </ul>
-  <p class="quote">Promises as stated on platinumpeakroofing.com.</p>
 </section>
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
@@ -740,9 +827,9 @@ footer ul{list-style:none}footer li{margin:4px 0}
   function Stack(el){
     var mode=el.getAttribute('data-mode'),st=$('.sstage',el),head=$('.shead',el),frs=$$('.fr',el),n=frs.length;
     var imgs=frs.map(function(f){return $('img',f)}),caps=frs.map(function(f){return $('.fc',f)}),phs=frs.map(function(f){return $('.ph',f)});
-    var rail=$('.rail',el),ticks=rail?$$('i',rail):[],num=rail?$('b',rail):null,chips=$$('.chip',el);
+    var rail=$('.rail',el),ticks=rail?$$('i',rail):[],num=rail?$('b',rail):null,chips=$$('.chip',el),cloud=$('.cloud',el);
     var last=-1,on=-1,started=false;
-    function start(){if(started)return;started=true;imgs.forEach(function(m){m.loading='eager';decodeOne(m)})}
+    function start(){if(started)return;started=true;imgs.concat(cloud?[cloud]:[]).forEach(function(m){m.loading='eager';decodeOne(m)})}
     function mark(k){
       if(k===on)return;on=k;
       if(num)num.textContent=String(k+1);
@@ -750,9 +837,9 @@ footer ul{list-style:none}footer li{margin:4px 0}
       chips.forEach(function(c,j){c.setAttribute('aria-current',j===k?'true':'false')});
     }
     function reset(){
-      frs.concat(imgs,caps,phs).forEach(function(x){if(x)x.removeAttribute('style')});last=-1;on=-1;mark(0);
-      // phones: the picture band fills exactly the space between the heading and the tallest caption
-      if(still||mode==='fade'||st.clientWidth>=900)return;
+      frs.concat(imgs,caps,phs,[cloud]).forEach(function(x){if(x)x.removeAttribute('style')});last=-1;on=-1;mark(0);
+      // phones: the picture band fills exactly the space between the heading and the tallest caption (full-bleed stacks skip it)
+      if(still||mode==='fade'||mode==='fly'||st.clientWidth>=900)return;
       var H=st.clientHeight,top=head.offsetTop+head.offsetHeight+10,low=0;
       caps.forEach(function(c){low=Math.max(low,H-c.offsetTop)});
       var bottom=Math.max(0,Math.min(H-top-90,low+10));
@@ -772,12 +859,23 @@ footer ul{list-style:none}footer li{margin:4px 0}
           phs[i].style.transform='translate('+(nx*16).toFixed(2)+'%,'+((1-r)*6).toFixed(2)+'%) scale('+((.55+.45*r)*(1+.5*nx)).toFixed(4)+')';
           frs[i].style.zIndex=nx>0?'3':'2';
         }else if(mode==='morph'){
-          imgs[i].style.transform='scale('+zoom.toFixed(4)+')'; // one slow camera push shared by every picture, so the model changes in place
+          imgs[i].style.transform='scale('+zoom.toFixed(4)+')'; // one slow camera push shared by every picture, so the house changes in place
+        }else if(mode==='fly'){
+          // forward flight: each city grows through its chapter, then rushes past the camera while the next one fades in behind the clouds
+          imgs[i].style.transform='scale('+((1+.14*clamp(x-i+FW/2,0,1+FW)/(1+FW))*(1+.6*nx)).toFixed(4)+')';
         }else{
           imgs[i].style.transform='scale('+(1.07-.07*band(x,i-FW/2,i+1+FW/2)).toFixed(4)+')';
         }
-        caps[i].style.opacity=(r*(1-nx)).toFixed(3);
-        caps[i].style.transform='translateY('+((1-r)*26-nx*26).toFixed(1)+'px)';
+        // captions hand off in turn and never overlap: the old one leaves in the first half of the cross-fade, the new one arrives in the second
+        var ci=i===0?1:ease(band(x,i,i+FW/2)),co=i<n-1?ease(band(x,i+1-FW/2,i+1)):0;
+        caps[i].style.opacity=(ci*(1-co)).toFixed(3);
+        caps[i].style.transform='translateY('+((1-ci)*22-co*22).toFixed(1)+'px)';
+      }
+      if(cloud){
+        // one cloud bank per hop: it peaks at the hand-off and swells toward the camera; alternate hops are mirrored
+        var k=clamp(Math.round(x),1,n-1),d=x-k,c=1-clamp(Math.abs(d)/(FW*.9),0,1),s=1.15+1.5*band(d,-FW,FW);
+        cloud.style.opacity=(ease(c)*.92).toFixed(3);cloud.style.visibility=c>0?'visible':'hidden';
+        cloud.style.transform='scale('+(k%2?s:-s).toFixed(4)+','+s.toFixed(4)+')';
       }
       mark(clamp(Math.floor(x),0,n-1));
     }
@@ -792,11 +890,19 @@ footer ul{list-style:none}footer li{margin:4px 0}
   }
   var stacks=$$('.stackx').map(Stack);
 
-  /* ---------- commercial: the building grows forward as the section arrives ---------- */
-  var C=$('#commercial'),cImg=$('.comimg img',C),lastC=-1;
-  function comFrame(t){
-    if(Math.abs(t-lastC)<.0005)return;lastC=t;var e=ease(t);
-    cImg.style.transform='translateY('+((1-e)*70).toFixed(1)+'px) scale('+(.7+.3*e).toFixed(4)+')';cImg.style.opacity=(.25+.75*e).toFixed(3);
+  /* ---------- commercial: a line sweeps across the roof with the scroll, the new membrane behind it, the worn one ahead ---------- */
+  var C=$('#commercial'),cStage=$('.cstage',C),cPics=$('.cpics',C),cAfter=$('.cpic.after',C),cLine=$('.cline',C),cCopy=$('.ccopy',C),cImgs=$$('.cpic img',C),lastC=-1;
+  function comLayout(){
+    [cPics,cAfter,cLine].concat(cImgs).forEach(function(x){x.removeAttribute('style')});lastC=-1;
+    // phones: the photo band fills the space under the words
+    if(!still&&cStage.clientWidth<900)cPics.style.top=(cCopy.offsetTop+cCopy.offsetHeight+12)+'px';
+  }
+  function comFrame(p){
+    if(p===lastC)return;lastC=p;
+    var w=100*ease(band(p,.1,.85)),z='scale('+(1.06-.06*ease(p)).toFixed(4)+')';
+    cAfter.style.clipPath='inset(0 '+(100-w).toFixed(2)+'% 0 0)';
+    cLine.style.left=w.toFixed(2)+'%';cLine.style.opacity=(band(p,.04,.12)*(1-band(p,.86,.94))).toFixed(3);
+    cImgs.forEach(function(m){m.style.transform=z}); // both photos share one slow push, so they stay registered
   }
 
   /* ---------- gallery: three depths, a lightbox for each tile ---------- */
@@ -818,27 +924,33 @@ footer ul{list-style:none}footer li{margin:4px 0}
     for(var i=0;i<tiles.length;i++)tiles[i].style.setProperty('--ty',((tz[i]-1)*(t-.5)*-150).toFixed(1)+'px');
   }
 
-  /* ---------- service areas: the map tilts flat, the route draws, the pins drop ---------- */
-  var A=$('#areas'),aStage=$('.astage',A),mapSvg=$('.map svg',A),route=$('.route',A),pinsA=$$('.pin',A),cities=$$('.citylist li',A),rLen=600,lastA=-1;
+  /* ---------- service areas: the small map draws the trip as the camera flies from city to city ---------- */
+  var A=$('#areas'),aStage=$('.sstage',A),aN=$$('.fr',A).length,routes=$$('.route',A),pinsA=$$('.pin',A),me=$('.me',A),rL=[150,150],lastA=-1;
   function areasLayout(){
-    [mapSvg,route].concat(pinsA).forEach(function(x){x.removeAttribute('style')});lastA=-1;
-    cities.forEach(function(c){c.classList.toggle('on',still)});
+    routes.concat(pinsA).forEach(function(x){x.removeAttribute('style')});lastA=-1;
+    me.setAttribute('transform','translate(515 322)');
     if(still)return;
-    rLen=route.getTotalLength?Math.ceil(route.getTotalLength()):600;route.style.strokeDasharray=String(rLen);
+    routes.forEach(function(r,k){rL[k]=r.getTotalLength?r.getTotalLength():150;r.style.strokeDasharray=rL[k].toFixed(1);r.style.strokeDashoffset=rL[k].toFixed(1)});
   }
   function areasFrame(p){
     if(p===lastA)return;lastA=p;
-    mapSvg.style.transform='rotateX('+(46-30*ease(band(p,0,.55))).toFixed(2)+'deg)';
-    route.style.strokeDashoffset=(rLen*(1-ease(band(p,.25,.75)))).toFixed(1);
-    pinsA.forEach(function(g,k){
-      var d=ease(band(p,.12+k*.17,.3+k*.17));
-      g.style.transform='translateY('+((1-d)*-46).toFixed(1)+'px)';g.style.opacity=d.toFixed(3);
-      cities[k].classList.toggle('on',d>.6);
-    });
+    // the same hand-off windows as the photos: Billings to Bozeman around chapter 1, Bozeman to Butte around chapter 2
+    var x=p*aN,q=[ease(band(x,1-FW,1+FW)),ease(band(x,2-FW,2+FW))],k=q[1]>0?1:0,pt;
+    routes.forEach(function(r,j){r.style.strokeDashoffset=(rL[j]*(1-q[j])).toFixed(1)});
+    pinsA[1].style.opacity=(.4+.6*q[0]).toFixed(3);pinsA[2].style.opacity=(.4+.6*q[1]).toFixed(3);
+    if(routes[k].getPointAtLength){pt=routes[k].getPointAtLength(rL[k]*q[k]);me.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')')}
   }
 
   /* ---------- assurance band, fade-ins ---------- */
   var bar=$('#assurance'),items=$$('li',bar),qw=$('#quote'),area=$('.area',qw),leadForm=$('#lead'),qPinned=false;
+  var PR=$('.promise'),prStage=$('.pstage',PR),prBg=$('.pbg',PR),prPinned=false,lastPr=-9;
+  function promiseLayout(){
+    // Desktop: the band holds still while the six promises rise over the dusk photo. Phones and short screens scroll normally.
+    PR.classList.remove('pinned');prBg.removeAttribute('style');prPinned=false;lastPr=-9;
+    if(still||window.innerWidth<900)return;
+    PR.classList.add('pinned');
+    if(bar.offsetTop+bar.offsetHeight+48>prStage.clientHeight)PR.classList.remove('pinned');else prPinned=true;
+  }
   var rv=$$('.rv'),io=null;
   if('IntersectionObserver' in window){
     io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
@@ -908,9 +1020,9 @@ footer ul{list-style:none}footer li{margin:4px 0}
     if(window.visualViewport&&visualViewport.scale>1.01)return;
     var y=window.scrollY;if(y===lastY&&!dirty)return;lastY=y;dirty=false;
     // read
-    var hq=pin(hero,hStage,0),lq=pin(L,lStage,hh),aq=pin(A,aStage,hh);
+    var hq=pin(hero,hStage,0),lq=pin(L,lStage,hh),aq=pin(A,aStage,hh),cq=pin(C,cStage,hh);
     var br=bar.getBoundingClientRect(),qr=qw.getBoundingClientRect(),qs=qPinned?span(qw,area):0;
-    var gr=gal.getBoundingClientRect(),cr=C.getBoundingClientRect();
+    var gr=gal.getBoundingClientRect(),pqr=prPinned?(hh-PR.getBoundingClientRect().top)/span(PR,prStage):0;
     var sq=scenes.map(function(d){return {top:d.el.getBoundingClientRect().top,p:pin(d.el,d.stage,hh)}});
     var kq=stacks.map(function(k){return {top:k.el.getBoundingClientRect().top,p:pin(k.el,k.stage,hh)}});
     // write
@@ -924,18 +1036,20 @@ footer ul{list-style:none}footer li{margin:4px 0}
     });
     stacks.forEach(function(k,i){if(kq[i].top<vh*2.5)k.start();k.paint(kq[i].p)});
     layersFrame(lq);
-    if(cr.top<vh&&cr.bottom>0)comFrame(clamp((vh-cr.top)/(vh*.85),0,1));
+    comFrame(cq);
     if(gr.top<vh&&gr.bottom>0)galFrame(clamp((vh-gr.top)/(vh+gr.height),0,1));
     areasFrame(aq);
-    var lit=Math.round(clamp((vh*.95-br.top)/(vh*.45),0,1)*items.length);
+    // pinned: the promises rise one by one as the band arrives and holds; otherwise as the list comes up the screen
+    var lit=Math.round((prPinned?clamp((pqr+.25)/.7,0,1):clamp((vh*.95-br.top)/(vh*.45),0,1))*items.length);
     items.forEach(function(li,i){li.classList.toggle('on',i<lit)});
+    if(prPinned){var pz=clamp((pqr+.8)/1.8,0,1);if(pz!==lastPr){lastPr=pz;prBg.style.transform='scale('+(1.02+.08*ease(pz)).toFixed(4)+')'}}
     if(qr.top<vh*2.5)qDepth.start();
     qDepth.paint(ease(clamp((vh-qr.top)/Math.max(1,vh-hh+qs),0,1)));
   }
 
   function layout(){
     hh=header.offsetHeight;html.style.setProperty('--h',hh+'px');
-    heroLayout();layersLayout();scenes.forEach(function(d){d.layout()});quoteLayout();areasLayout();
+    heroLayout();layersLayout();scenes.forEach(function(d){d.layout()});quoteLayout();areasLayout();comLayout();promiseLayout();
     stacks.forEach(function(k){k.reset()});lastG=-2;lastC=-1;
     dirty=true;req();
   }
@@ -944,7 +1058,7 @@ footer ul{list-style:none}footer li{margin:4px 0}
     html.classList.toggle('motion',!still);
     if(still){
       hero.classList.remove('composing','canvas');
-      [copy,cue,shade,wall,cImg].concat(scenes.map(function(d){return d.cap})).forEach(function(el){el.style.transform='';el.style.opacity=''});
+      [copy,cue,shade,wall].concat(scenes.map(function(d){return d.cap})).forEach(function(el){el.style.transform='';el.style.opacity=''});
       pImgs.forEach(function(img){img.style.transform=''});
       tiles.forEach(function(t){t.style.removeProperty('--ty')});
       items.forEach(function(li){li.classList.add('on')});
