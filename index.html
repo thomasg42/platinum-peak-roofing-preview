@@ -700,6 +700,8 @@ footer ul{list-style:none}footer li{margin:4px 0}
 (function(){
   'use strict';
   var html=document.documentElement,mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phones held sideways (and other very short screens) cannot fit the pinned scenes: they get the plain layout.
+  var shortMq=window.matchMedia('(orientation: landscape) and (max-height: 500px)');
   function $(s,r){return (r||document).querySelector(s)}
   function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
   function clamp(v,a,b){return v<a?a:v>b?b:v}
@@ -791,12 +793,13 @@ footer ul{list-style:none}footer li{margin:4px 0}
     if(still)return;
     var W=lStage.clientWidth,H=lStage.clientHeight,phone=W<900;
     var hb=phone?lhead.offsetTop+lhead.offsetHeight:0,w,left,top;
-    if(phone){w=Math.min(W*.56,(H-hb)*.5);left=W*.04;top=hb+(H-hb-w*.9705)/2}
+    if(phone){w=Math.min(W*.53,(H-hb)*.5);left=W*.04;top=hb+(H-hb-w*.9705)/2}
     else{w=Math.min(W*.38,H*.62);left=W*.38;top=(H-w*.9705)/2}
     var k=w/2000,h=w*.9705;
     var g=Math.max(0,Math.min((top+29*k-hb-10)/2.5,(H-10-top-1912*k)/2.5,phone?w*.4:w*.09));
     stack.style.left=left+'px';stack.style.top=top+'px';stack.style.width=w+'px';stack.style.height=h+'px';
-    var lw=Math.max(90,phone?W-left-w-12:Math.min(320,W-left-w-30));
+    // phones: a slightly smaller roof leaves labels full width yet 14px clear of the right edge, so the breathing zoom never pushes them off screen
+    var lw=Math.max(90,phone?W-left-w-22:Math.min(320,W-left-w-30));
     tags.forEach(function(t,i){
       t.style.left=RX[i]*k+'px';
       t.querySelector('i').style.width=(w-RX[i]*k+(phone?8:18))+'px';
@@ -804,6 +807,9 @@ footer ul{list-style:none}footer li{margin:4px 0}
     });
     var minGap=238*k+g;
     if(tags.some(function(t){return t.offsetHeight>minGap-6}))stack.classList.add('brief');
+    // phones: a label taller than the room above the top layer (or below the bottom one) would touch the intro text or the edge, so spread a little less
+    if(phone){var gT=(top+RY[5]*k-tags[5].offsetHeight/2-hb-8)/2.5,gB=(H-8-top-RY[0]*k-tags[0].offsetHeight/2)/2.5,g2=Math.max(0,Math.min(g,gT,gB));
+      if(g2<g){g=g2;if(tags.some(function(t){return t.offsetHeight>238*k+g-6}))stack.classList.add('brief')}}
     lg={k:k,g:g,phone:phone,cx:(phone?W/2:W*.67)-(left+w/2)};
   }
   function layersFrame(phase){
@@ -811,11 +817,13 @@ footer ul{list-style:none}footer li{margin:4px 0}
     // opens over the first third, holds (with a slow breathing zoom so it never looks frozen), then closes
     var open=ease(band(phase,0,.34))*(1-ease(band(phase,.74,1))),drift=Math.sin(band(phase,.34,.74)*Math.PI);
     var key=open+drift*1e-3;if(key===lastOpen)return;lastOpen=key;
-    stack.style.transform='translateX('+(lg.cx*(1-open)).toFixed(1)+'px) scale('+((1+(lg.phone?.6:.12)*(1-open))*(1+.035*drift)).toFixed(4)+')';
+    // Phones start zoomed 1.6x and the labels ride on the roof: finish the zoom before any label shows, so none is pushed off screen.
+    var zo=lg.phone?ease(band(open,0,.7)):open;
+    stack.style.transform='translateX('+(lg.cx*(1-zo)).toFixed(1)+'px) scale('+((1+(lg.phone?.6:.12)*(1-zo))*(1+(lg.phone?.02:.035)*drift)).toFixed(4)+')';
     for(var i=0;i<6;i++){
-      var y=SHIFT[i]*lg.k*(1-open)+(2.5-i)*lg.g*open,r=5-i,s=band(open,.35+r*.08,.55+r*.08);
+      var y=SHIFT[i]*lg.k*(1-open)+(2.5-i)*lg.g*open,r=5-i,s=lg.phone?band(open,.7+r*.05,.8+r*.04):band(open,.35+r*.08,.55+r*.08);
       pieces[i].style.transform='translateY('+y.toFixed(1)+'px)';
-      tags[i].style.transform='translate('+((1-s)*14).toFixed(1)+'px,calc('+(RY[i]*lg.k+y).toFixed(1)+'px - 50%))';
+      tags[i].style.transform='translate('+((1-s)*(lg.phone?10:14)).toFixed(1)+'px,calc('+(RY[i]*lg.k+y).toFixed(1)+'px - 50%))';
       tags[i].style.opacity=String(s);
     }
   }
@@ -835,6 +843,9 @@ footer ul{list-style:none}footer li{margin:4px 0}
       if(num)num.textContent=String(k+1);
       ticks.forEach(function(t,j){t.classList.toggle('on',j<=k)});
       chips.forEach(function(c,j){c.setAttribute('aria-current',j===k?'true':'false')});
+      // phones show the chips as a swipe row: keep the current one in view
+      var row=chips.length?chips[0].parentNode:null;
+      if(row&&row.scrollWidth>row.clientWidth+2){var rr=row.getBoundingClientRect(),cr=chips[k].getBoundingClientRect();row.scrollBy({left:Math.round(cr.left+cr.width/2-rr.left-rr.width/2),behavior:'smooth'})}
     }
     function reset(){
       frs.concat(imgs,caps,phs,[cloud]).forEach(function(x){if(x)x.removeAttribute('style')});last=-1;on=-1;mark(0);
@@ -1054,7 +1065,7 @@ footer ul{list-style:none}footer li{margin:4px 0}
     dirty=true;req();
   }
   function apply(){
-    still=mq.matches;
+    still=mq.matches||shortMq.matches;
     html.classList.toggle('motion',!still);
     if(still){
       hero.classList.remove('composing','canvas');
@@ -1066,7 +1077,7 @@ footer ul{list-style:none}footer li{margin:4px 0}
     }else if(!decoded)hero.classList.add('composing');
     layout();
   }
-  if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);
+  [mq,shortMq].forEach(function(m){if(m.addEventListener)m.addEventListener('change',apply);else if(m.addListener)m.addListener(apply)});
   window.addEventListener('scroll',req,{passive:true});
   // Phone toolbars resize the window while scrolling; only re-measure for real size changes.
   var rz=0,lw0=window.innerWidth,lh0=window.innerHeight;
