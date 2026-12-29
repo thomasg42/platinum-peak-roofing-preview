@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#130e0d">
 <title>Platinum Peak Roofing | Preview concept by Forever Gold AI</title>
-<link rel="preload" as="image" href="img/h0-sky-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h0-sky.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h1-mtn-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h1-mtn.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h2-cliff-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h2-cliff.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h3-meadow-r4-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h3-meadow-r4.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h4-house-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h4-house.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h5-near-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="img/h5-near.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)">
+<link rel="preload" as="image" href="img/hero-first-m.webp" media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" fetchpriority="high"><link rel="preload" as="image" href="img/hero-first.webp" media="not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" fetchpriority="high">
 <style>
 :root{--maroon:#823433;--rose:#c89a9a;--blush:#fecccb;--bg:#120e0d;--bg2:#1a1412;--text:#efe7e1;--mute:#c2b5ad;--line:rgba(254,204,203,.16);--h:64px;--ch:130vh}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -55,6 +55,10 @@ html.motion .planes img{will-change:transform}
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;transition:opacity .6s ease}
 .hero.canvas #heroCanvas{display:block}.hero.canvas .planes{display:none}
 .hero.composing .planes,.hero.composing #heroCanvas{opacity:0}
+/* First picture (page speed, Thomas 2026-12-29): a light flat copy shows at once; the depth planes fade in over it. */
+.first img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+@media (max-width:899px){.first img{object-position:40% 100%}}
+@media (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference){.first img{object-position:50% 50%}}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.12) 42%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)}
 .hero .copy{position:absolute;left:0;right:0;top:calc(var(--h) + 7vh);padding:0 6vw;color:#fff;text-align:center;will-change:transform,opacity}
 .hero .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blush);text-shadow:0 1px 8px rgba(0,0,0,.7)}
@@ -406,10 +410,12 @@ footer ul{list-style:none}footer li{margin:4px 0}
 </header>
 
 <main>
-<section class="hero" id="top" aria-label="A Montana home and its roof">
+<section class="hero composing" id="top" aria-label="A Montana home and its roof">
   <div class="stage">
+    <noscript><style>.hero.composing .planes{opacity:1}</style></noscript>
+    <picture class="first" aria-hidden="true"><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/hero-first-m.webp"><img src="img/hero-first.webp" alt="" fetchpriority="high"></picture>
     <div class="planes" id="planes" aria-hidden="true">
-      <picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h0-sky-m.webp"><img src="img/h0-sky.webp" alt="" fetchpriority="high"></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h1-mtn-m.webp"><img src="img/h1-mtn.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h2-cliff-m.webp"><img src="img/h2-cliff.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h3-meadow-r4-m.webp"><img src="img/h3-meadow-r4.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h4-house-m.webp"><img src="img/h4-house.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h5-near-m.webp"><img src="img/h5-near.webp" alt=""></picture>
+      <picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h0-sky-m.webp"><img src="img/h0-sky.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h1-mtn-m.webp"><img src="img/h1-mtn.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h2-cliff-m.webp"><img src="img/h2-cliff.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h3-meadow-r4-m.webp"><img src="img/h3-meadow-r4.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h4-house-m.webp"><img src="img/h4-house.webp" alt=""></picture><picture><source media="(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)" srcset="img/h5-near-m.webp"><img src="img/h5-near.webp" alt=""></picture>
     </div>
     <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="shade"></div>
